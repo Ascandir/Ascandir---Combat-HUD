@@ -63,6 +63,10 @@ function registerSettings() {
   world("trackMovement", Boolean, true);
   world("trackEconomy", Boolean, true);
   world("mountPanel", Boolean, true);
+  world("basicDCEnabled", Boolean, false);
+  world("dcHide", Number, 15, { range: { min: 1, max: 30, step: 1 } });
+  world("dcSearch", Number, 15, { range: { min: 1, max: 30, step: 1 } });
+  world("dcStudy", Number, 15, { range: { min: 1, max: 30, step: 1 } });
   world("deathSaves", String, "show", {
     choices: { show: "ACH.Settings.deathSaves.show", button: "ACH.Settings.deathSaves.button", hide: "ACH.Settings.deathSaves.hide" }
   });

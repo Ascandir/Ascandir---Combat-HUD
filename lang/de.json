@@ -129,7 +129,7 @@
       },
       "hide": {
         "Name": "Verstecken",
-        "Desc": "Du versuchst dich zu verstecken (Geschicklichkeit (Heimlichkeit), SG 15). Bei Erfolg bekommst du den Zustand Versteckt.",
+        "Desc": "Du versuchst dich zu verstecken (Geschicklichkeit (Heimlichkeit)) und erhältst den Zustand Versteckt.",
         "Success": "{name} ist versteckt (Heimlichkeit {total}).",
         "Fail": "{name} konnte sich nicht verstecken (Heimlichkeit {total}, nötig {dc})."
       },
@@ -152,7 +152,9 @@
       "utilize": {
         "Name": "Benutzen",
         "Desc": "Du benutzt einen nichtmagischen Gegenstand oder interagierst mit einem Objekt."
-      }
+      },
+      "Success": "{name}: {action} geschafft ({total} gegen SG {dc}).",
+      "Fail": "{name}: {action} nicht geschafft ({total} gegen SG {dc})."
     },
     "Settings": {
       "theme": {
@@ -284,6 +286,22 @@
         "show": "Erfolge/Fehlschläge und Würfel-Knopf zeigen",
         "button": "Nur Würfel-Knopf zeigen (Ergebnisse verborgen)",
         "hide": "Gar nicht anzeigen"
+      },
+      "basicDCEnabled": {
+        "Name": "SG für Standardaktionen aktivieren",
+        "Hint": "Ist das aus (Standard), würfeln Verstecken, Suchen und Untersuchen nur – Verstecken gibt dann immer den Zustand Versteckt und du entscheidest am Tisch. Ist es an, gelten die SG unten: Erfolg oder Fehlschlag wird angezeigt, Versteckt gibt es nur bei Erfolg."
+      },
+      "dcHide": {
+        "Name": "SG Verstecken",
+        "Hint": "Heimlichkeit gegen diesen SG (nur wenn „SG für Standardaktionen“ aktiv ist). Regelwert 2024: 15."
+      },
+      "dcSearch": {
+        "Name": "SG Suchen",
+        "Hint": "Wahrnehmung gegen diesen SG (nur wenn „SG für Standardaktionen“ aktiv ist)."
+      },
+      "dcStudy": {
+        "Name": "SG Untersuchen",
+        "Hint": "Nachforschungen gegen diesen SG (nur wenn „SG für Standardaktionen“ aktiv ist)."
       }
     },
     "Res": {

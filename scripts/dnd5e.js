@@ -352,10 +352,10 @@ export const BASIC_ACTIONS = [
   { id: "disengage", icon: "fas fa-person-walking-arrow-right", economy: "action", status: "disengaged" },
   { id: "dodge", icon: "fas fa-shield-halved", economy: "action", status: "dodging" },
   { id: "help", icon: "fas fa-handshake-angle", economy: "action" },
-  { id: "hide", icon: "fas fa-user-ninja", economy: "action", skill: "ste", statusOnSuccess: "hiding", dc: 15 },
+  { id: "hide", icon: "fas fa-user-ninja", economy: "action", skill: "ste", statusOnSuccess: "hiding", dcSetting: "dcHide" },
   { id: "ready", icon: "fas fa-hourglass-half", economy: "action" },
-  { id: "search", icon: "fas fa-magnifying-glass", economy: "action", skill: "prc" },
-  { id: "study", icon: "fas fa-book-open-reader", economy: "action", skill: "inv" },
+  { id: "search", icon: "fas fa-magnifying-glass", economy: "action", skill: "prc", dcSetting: "dcSearch" },
+  { id: "study", icon: "fas fa-book-open-reader", economy: "action", skill: "inv", dcSetting: "dcStudy" },
   { id: "influence", icon: "fas fa-comments", economy: "action" },
   { id: "utilize", icon: "fas fa-hand", economy: "action" }
 ];
@@ -363,27 +363,43 @@ export const BASIC_ACTIONS = [
 /** Aktionen eines kontrollierten Reittiers (PHB: nur Spurten, Rückzug, Ausweichen). */
 export const MOUNT_BASIC = ["dash", "disengage", "dodge"];
 
+/** SG einer Standardaktion – nur wenn der SL die SG in den Einstellungen aktiviert hat, sonst null. */
+export function basicDC(action) {
+  if (!action.dcSetting || !setting("basicDCEnabled")) return null;
+  const dc = Number(setting(action.dcSetting));
+  return dc > 0 ? dc : null;
+}
+
 export async function postBasicAction(actor, action, { mountOf = null } = {}) {
   const name = t(`Basic.${action.id}.Name`);
   const desc = t(`Basic.${action.id}.Desc`);
+  const dc = basicDC(action);
   const by = mountOf ? `<p class="ach-chat-sub">${esc(t("Mount.ControlledBy", { rider: mountOf.name }))}</p>` : "";
+  const dcLine = dc ? `<p><strong>${esc(t("Portrait.DC"))} ${dc}</strong></p>` : "";
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<div class="ach-chat-card"><header><i class="${action.icon}"></i> <strong>${esc(name)}</strong></header>${by}<p>${esc(desc)}</p></div>`
+    content: `<div class="ach-chat-card"><header><i class="${action.icon}"></i> <strong>${esc(name)}</strong></header>${by}<p>${esc(desc)}</p>${dcLine}</div>`
   });
   if (action.status) await setStatus(actor, action.status);
-  if (action.skill && actor.system.skills?.[action.skill]) {
-    const rolls = await actor.rollSkill({ skill: action.skill });
-    const roll = Array.isArray(rolls) ? rolls[0] : rolls;
-    if (action.statusOnSuccess && roll) {
-      const total = Number(roll.total);
-      if (!action.dc || total >= action.dc) {
-        await setStatus(actor, action.statusOnSuccess);
-        ui.notifications.info(t("Basic.hide.Success", { name: actor.name, total }));
-      } else {
-        ui.notifications.warn(t("Basic.hide.Fail", { name: actor.name, total, dc: action.dc }));
-      }
+  if (!action.skill || !actor.system.skills?.[action.skill]) return;
+
+  const rolls = await actor.rollSkill({ skill: action.skill });
+  const roll = Array.isArray(rolls) ? rolls[0] : rolls;
+  if (!roll) return; // Wurf abgebrochen
+  const total = Number(roll.total);
+
+  if (dc) {
+    // SG aktiv: Erfolg oder Fehlschlag melden, Zustand nur bei Erfolg
+    if (total >= dc) {
+      if (action.statusOnSuccess) await setStatus(actor, action.statusOnSuccess);
+      ui.notifications.info(t("Basic.Success", { name: actor.name, action: name, total, dc }));
+    } else {
+      ui.notifications.warn(t("Basic.Fail", { name: actor.name, action: name, total, dc }));
     }
+  } else if (action.statusOnSuccess) {
+    // Kein SG: Zustand direkt setzen, der SL entscheidet am Tisch
+    await setStatus(actor, action.statusOnSuccess);
+    ui.notifications.info(t("Basic.hide.Success", { name: actor.name, total }));
   }
 }
 

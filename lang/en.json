@@ -129,7 +129,7 @@
       },
       "hide": {
         "Name": "Hide",
-        "Desc": "You try to hide (Dexterity (Stealth), DC 15). On a success you gain the Hidden status.",
+        "Desc": "You try to hide (Dexterity (Stealth)) and gain the Hidden status.",
         "Success": "{name} is hidden (Stealth {total}).",
         "Fail": "{name} failed to hide (Stealth {total}, needed {dc})."
       },
@@ -152,7 +152,9 @@
       "utilize": {
         "Name": "Utilize",
         "Desc": "You use a nonmagical object or interact with an object."
-      }
+      },
+      "Success": "{name}: {action} succeeded ({total} vs DC {dc}).",
+      "Fail": "{name}: {action} failed ({total} vs DC {dc})."
     },
     "Settings": {
       "theme": {
@@ -284,6 +286,22 @@
         "show": "Show successes/failures and roll button",
         "button": "Roll button only (results hidden)",
         "hide": "Don't show"
+      },
+      "basicDCEnabled": {
+        "Name": "Enable DCs for basic actions",
+        "Hint": "When off (default), Hide, Search and Study just roll – Hide always grants the Hidden status and you decide at the table. When on, the DCs below apply: success or failure is shown, Hidden only on success."
+      },
+      "dcHide": {
+        "Name": "Hide DC",
+        "Hint": "Stealth against this DC (only when 'Enable DCs for basic actions' is on). 2024 rule: 15."
+      },
+      "dcSearch": {
+        "Name": "Search DC",
+        "Hint": "Perception against this DC (only when 'Enable DCs for basic actions' is on)."
+      },
+      "dcStudy": {
+        "Name": "Study DC",
+        "Hint": "Investigation against this DC (only when 'Enable DCs for basic actions' is on)."
       }
     },
     "Res": {

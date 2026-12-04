@@ -39,7 +39,7 @@ Falls Argon noch aktiv ist, solltest du es deaktivieren, sonst liegen zwei HUDs 
 - **Weitere Fähigkeiten** (im Bereich Spezial): Fähigkeiten ohne feste Aktionsart wie Hinterhältiger Angriff, Göttlicher Schlag, Betäubender Schlag, Metamagie oder Arkane Erholung.
 - **Zusätzlicher Angriff / Mehrfachangriff**: Die Aktion bleibt frei, bis alle Angriffe der Angriffsaktion gemacht sind (Banner zeigt z. B. „1/2“). Erkannt werden Zusätzlicher Angriff, Zwei/Drei zusätzliche Angriffe, Durstige Klinge und NSC-Mehrfachangriff.
 - **Tatendrang**: Nach dem Einsatz wird „Aktion“ wieder frei bzw. zeigt „+1“.
-- **Standardaktionen** (Verstecken würfelt Heimlichkeit und gibt bei 15+ den Zustand Versteckt, Ausweichen gibt Ausweichend bis zum eigenen nächsten Zug): Spurten, Rückzug, Ausweichen, Helfen, Verstecken, Vorbereiten, Suchen, Untersuchen, Beeinflussen, Benutzen.
+- **Standardaktionen** (Verstecken würfelt Heimlichkeit und gibt den Zustand Versteckt – mit aktivierten SG nur bei Erfolg, Ausweichen gibt Ausweichend bis zum eigenen nächsten Zug): Spurten, Rückzug, Ausweichen, Helfen, Verstecken, Vorbereiten, Suchen, Untersuchen, Beeinflussen, Benutzen.
 - Linksklick nutzt die Aktion, Rechtsklick öffnet den Gegenstand. Mit gedrückter Umschalttaste bleibt das Ausklapp-Fenster offen.
 - Im Kampf wird ein Bereich nach der Nutzung ausgegraut, bis du wieder dran bist. Ein Klick auf das Banner setzt ihn von Hand zurück.
 - Beim Überfahren erscheint ein Pergament-Tooltip. Die Reichweite wird als Ring um den Token angezeigt.
@@ -67,6 +67,7 @@ Falls Argon noch aktiv ist, solltest du es deaktivieren, sonst liegen zwei HUDs 
 - Nur vorbereitete Zauber, Waffensets ausrüsten
 - Bewegung zählen, Aktionen als verbraucht markieren
 - Reittier-Bereich anzeigen
+- SG für Standardaktionen (standardmäßig aus) mit eigenem SG für Verstecken, Suchen und Untersuchen
 - Todesrettungswürfe im HUD: für Spieler zeigen / nur Würfel-Knopf / gar nicht (der SL sieht immer alles)
 
 ## Reittier (mit „Ascandir - DnD5e Mounting“)
