@@ -1484,7 +1484,7 @@ body.ach-hide-ui #players {
 }
 .ach-nonlethal {
   width: 36px;
-  height: 42px;
+  height: 45px;
   padding: 0;
   display: grid;
   place-items: center;
@@ -1551,4 +1551,26 @@ body.ach-hide-ui #players {
 
 .ach-resources.ach-res-empty {
   visibility: hidden;
+}
+/* Leere Leiste: keinen Platz belegen, der Knopf schwebt neben den Waffensets */
+.ach-res-col.is-empty {
+  position: relative;
+  width: 0;
+  padding-top: 49px;
+}
+.ach-res-col.is-empty .ach-res-empty {
+  width: 0;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.ach-res-col.is-empty .ach-nonlethal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+.ach-hud.ach-flip .ach-res-col.is-empty .ach-nonlethal {
+  left: auto;
+  right: 0;
 }

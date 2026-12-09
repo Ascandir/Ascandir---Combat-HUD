@@ -839,7 +839,7 @@ export class CombatHud {
     const nonLethal = dasNonLethal(this.actor);
     const nlBtn = nonLethal === null ? "" : `<button type="button" class="ach-nonlethal ${nonLethal ? "is-on" : ""}" data-action="nonlethal" data-tip="${esc(t(nonLethal ? "Das.NonLethalOn" : "Das.NonLethalOff"))}"><i class="fas ${nonLethal ? "fa-hand-fist" : "fa-skull"}"></i></button>`;
     // Ohne Ressourcen: unsichtbarer Platzhalter in Portraithöhe, damit der Knopf oben neben den Waffensets bleibt
-    if (!slots.length && !res.length) return nlBtn ? `<section class="ach-res-col">${nlBtn}<div class="ach-resources ach-res-empty"></div></section>` : "";
+    if (!slots.length && !res.length) return nlBtn ? `<section class="ach-res-col is-empty">${nlBtn}<div class="ach-resources ach-res-empty"></div></section>` : "";
     const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
     const gems = (value, max, cls) => Array.from({ length: max }, (_, i) => `<i class="ach-gem ${cls} ${i < value ? "on" : ""}"></i>`).join("");
     const icons = (value, max, kind) => Array.from({ length: max }, (_, i) => `<i class="${RESOURCE_ICONS[kind]} ach-res-ico ${kind} ${i < value ? "on" : ""}"></i>`).join("");
