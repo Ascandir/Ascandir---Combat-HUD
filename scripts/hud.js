@@ -8,6 +8,7 @@ import {
   describeActor, speedOf, stats, drawerData, roll, BASIC_ACTIONS, MOUNT_BASIC, postBasicAction, tooltipData
 } from "./dnd5e.js";
 import { getMountOf } from "./mount.js";
+import { useDas, dasLight, dasBasicAction } from "./das.js";
 import { Movement } from "./movement.js";
 import { getTheme } from "./themes.js";
 
@@ -328,6 +329,7 @@ export class CombatHud {
         ${this._setsHTML()}
         <div class="ach-portrait ${mActor ? "is-mounted" : ""} ${dying || dead ? "is-dying" : ""} ${dead ? "is-dead" : ""}">
           <div class="ach-portrait-img" style="background-image:url('${esc(img)}')" data-action="sheet" data-target="rider"></div>
+          ${this._lightHTML()}
           <div class="ach-effects">${effects}</div>
           ${death}
           <div class="ach-portrait-info">
@@ -341,6 +343,26 @@ export class CombatHud {
           <span class="ach-corner tl"></span><span class="ach-corner tr"></span><span class="ach-corner bl"></span><span class="ach-corner br"></span>
         </div>
       </section>`;
+  }
+
+  /** Licht-Punkt (Belichtung am Token laut DAS) oben links im Portrait. */
+  _lightHTML() {
+    if (!useDas() || !setting("showLight")) return "";
+    const state = dasLight(this.token);
+    if (!state) return "";
+    return `<div class="ach-light" data-light="${esc(state.key)}" data-tip-html="${esc(state.tooltip ?? state.name)}"><i class="fas ${esc(state.icon)}"></i></div>`;
+  }
+
+  /** Nur den Licht-Punkt neu berechnen (Licht ändert sich oft, kein komplettes Neuzeichnen). */
+  refreshLight() {
+    clearTimeout(this._lightTimer);
+    this._lightTimer = setTimeout(() => {
+      const el = this.root?.querySelector(".ach-light");
+      const html = this._lightHTML();
+      if (el && html) el.outerHTML = html;
+      else if (!el && html) this.render();
+      else if (el && !html) el.remove();
+    }, 150);
   }
 
   _drawerHTML() {
@@ -1001,7 +1023,9 @@ export class CombatHud {
     const { action, actor, mount, mountOf } = obj;
     if (!actor.isOwner && !mountOf?.isOwner) return ui.notifications.warn(t("Warn.NotOwner"));
     if (action.dash) Movement.addDash(this.token.id);
-    await postBasicAction(actor, action, { mountOf });
+    // DAS-Regeln: DAS führt die Aktion selbst aus (Licht, Sicht, Furtivität …); sonst die HUD-Regeln
+    const byDas = await dasBasicAction(actor, mountOf ? null : this.token, action.id, null);
+    if (!byDas) await postBasicAction(actor, action, { mountOf });
     this.consume(actor, action.economy, mount);
     this.flyout = null;
     this.render();
@@ -1152,8 +1176,8 @@ export class CombatHud {
   /* -------------------------------------------- */
 
   _onHover(ev) {
-    const el = ev.target.closest("[data-key], [data-tip]");
-    const id = el ? el.dataset.key ?? `tip:${el.dataset.tip}` : null;
+    const el = ev.target.closest("[data-key], [data-tip], [data-tip-html]");
+    const id = el ? el.dataset.key ?? `tip:${el.dataset.tip ?? el.dataset.tipHtml}` : null;
     if (id === this._hoverKey) return;
     this._hoverKey = id;
     this.hideTip();
@@ -1196,6 +1220,8 @@ export class CombatHud {
     } else if (obj?.type === "cat") {
       if (el.classList.contains("is-open")) return;
       html = esc(obj.label);
+    } else if (el.dataset.tipHtml) {
+      html = el.dataset.tipHtml; // fertiges HTML von DAS (Belichtung)
     } else if (el.dataset.tip) {
       html = esc(el.dataset.tip);
     } else return;

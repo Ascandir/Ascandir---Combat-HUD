@@ -2,7 +2,7 @@
   "id": "ascandir-combat-hud",
   "title": "Ascandir - Combat HUD",
   "description": "Eigenes Kampf-HUD für dnd5e im rustikalen Fantasy-Look: Portrait mit Werten, Bewegung, Aktion/Bonusaktion/Reaktion/Spezial, Zauber nach Grad, Waffensets und Tooltips. Mit Anbindung an „Ascandir - DnD5e Mounting“: Reittier-Werte im Portrait und eigener Bereich „Reittier“.",
-  "version": "0.4.11",
+  "version": "0.5.0",
   "authors": [
     {
       "name": "Ascandir"
@@ -28,6 +28,11 @@
         "id": "ascandir-mounting",
         "type": "module",
         "reason": "Zeigt Reittier-Werte und Reittier-Aktionen im HUD an, sobald ein Charakter aufgesessen ist."
+      },
+      {
+        "id": "dnd5e-combat",
+        "type": "module",
+        "reason": "Optional: Mit der SL-Einstellung „Regeln: DAS“ laufen Standardaktionen über Darshyne's Automation Suite (Licht, Sicht, Furtivität), und das Portrait zeigt die Belichtung des Tokens."
       }
     ]
   },

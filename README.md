@@ -79,6 +79,15 @@ Sobald dein Charakter aufgesessen ist:
 - Der Knopf **Absitzen** im Reittier-Bereich lässt dich absteigen.
 - Gehört dir das Reittier nicht, ist der Bereich gesperrt (Schloss-Symbol). Der SL muss dir Besitzrechte am Reittier-Akteur geben.
 
+## Darshyne's Automation Suite (DAS)
+
+Ist **DAS · Core** aktiv, kann der SL unter **„Regeln für Standardaktionen“** auf **DAS** umstellen:
+- Verstecken, Suchen, Spurten, Rückzug, Ausweichen, Helfen und Vorbereiten laufen dann über die Aktions-Gegenstände von DAS. DAS rechnet Licht, Sicht und Furtivität selbst aus (z. B. ob man sich im hellen Licht überhaupt verstecken kann).
+- Oben links im Portrait erscheint ein **Licht-Punkt**: Sonne (hell), Halbmond (dämmrig), Mond (dunkel), violett (magische Dunkelheit). Beim Überfahren erklärt DAS, was das bedeutet.
+- Die DAS-Aktions-Gegenstände tauchen nicht doppelt in „Merkmal nutzen“ auf.
+
+Ohne aktives DAS gelten automatisch wieder die HUD-Regeln.
+
 ## Designs
 
 Eingebaut: **Rustikal (Holz & Bronze)** und **Gotik & Pergament**. Die Auswahl findest du in den Moduleinstellungen.

@@ -302,6 +302,16 @@
       "dcStudy": {
         "Name": "Study DC",
         "Hint": "Investigation against this DC (only when 'Enable DCs for basic actions' is on)."
+      },
+      "ruleSource": {
+        "Name": "Rules for basic actions",
+        "Hint": "'HUD': as before (own rolls, DC settings below). 'DAS': if Darshyne's Automation Suite (DAS · Core) is active, Hide, Search, Dash, Disengage, Dodge, Help and Ready run through DAS – with its light, vision and stealth rules. Without an active DAS the HUD rules apply automatically.",
+        "hud": "HUD (default)",
+        "das": "DAS – Darshyne's Automation Suite"
+      },
+      "showLight": {
+        "Name": "Show light indicator",
+        "Hint": "Shows in the top-left of the portrait how bright it is at the token (bright, dim, dark, magical darkness). Only when rules are set to 'DAS' and DAS is active."
       }
     },
     "Res": {

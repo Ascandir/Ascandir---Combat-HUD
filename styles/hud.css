@@ -279,13 +279,37 @@ body.ach-hide-ui #players {
   position: absolute;
   top: 7px;
   right: 7px;
-  left: 26px;
+  left: 38px;
   display: flex;
   flex-direction: row-reverse;
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 3px;
   pointer-events: none;
+}
+.ach-light {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  border: 1px solid var(--ach-frame-hi);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(60, 40, 20, 0.95), rgba(10, 6, 3, 0.95));
+  box-shadow: 0 1px 3px #000;
+  pointer-events: auto;
+}
+.ach-light[data-light="bright"] { color: #ffd65a; box-shadow: 0 0 8px rgba(255, 214, 90, 0.7), 0 1px 3px #000; }
+.ach-light[data-light="dim"] { color: #c8b98a; }
+.ach-light[data-light="dark"] { color: #7f95c9; }
+.ach-light[data-light="magical"] { color: #b48cff; box-shadow: 0 0 8px rgba(180, 140, 255, 0.6), 0 1px 3px #000; }
+.ach-hud.ach-flip .ach-light {
+  left: auto;
+  right: 7px;
 }
 .ach-effects .ach-effect {
   pointer-events: auto;
@@ -1368,7 +1392,7 @@ body.ach-hide-ui #players {
   left: -30px;
 }
 .ach-hud.ach-flip .ach-effects {
-  right: 26px;
+  right: 38px;
   left: 7px;
   flex-direction: row;
 }

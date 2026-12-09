@@ -46,6 +46,7 @@ function registerSettings() {
   client("rangeRing", Boolean, true);
   // Inhalt
   client("showResources", Boolean, true);
+  client("showLight", Boolean, true);
   client("showBasicActions", Boolean, true);
   client("unarmedTile", Boolean, true);
   client("showOtherAbilities", Boolean, true);
@@ -63,6 +64,9 @@ function registerSettings() {
   world("trackMovement", Boolean, true);
   world("trackEconomy", Boolean, true);
   world("mountPanel", Boolean, true);
+  world("ruleSource", String, "hud", {
+    choices: { hud: "ACH.Settings.ruleSource.hud", das: "ACH.Settings.ruleSource.das" }
+  });
   world("basicDCEnabled", Boolean, false);
   world("dcHide", Number, 15, { range: { min: 1, max: 30, step: 1 } });
   world("dcSearch", Number, 15, { range: { min: 1, max: 30, step: 1 } });
@@ -170,6 +174,8 @@ Hooks.on("controlToken", (token, controlled) => {
 });
 
 Hooks.on("canvasTearDown", () => hud?.bind(null));
+// Licht hat sich geändert (Fackel, Tageszeit, Ténèbres …): nur den Licht-Punkt neu berechnen
+Hooks.on("lightingRefresh", () => hud?.rendered && hud.refreshLight());
 
 /* -------------------------------------------- */
 /*  Kampf                                       */

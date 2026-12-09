@@ -3,6 +3,7 @@
  * Aktionen sortieren, Zauber gruppieren, Werte lesen, Tooltips bauen.
  */
 import { ID, t, loc, esc, signed, setting } from "./const.js";
+import { isDasBasicItem } from "./das.js";
 
 /** Aktivierungsarten je Bereich. */
 export const ACTIVATION = {
@@ -82,6 +83,8 @@ export function collect(actor, types, { exclude = [] } = {}) {
   const reachable = doll?.active && doll.api?.isReachable ? doll.api.isReachable : null;
   for (const item of actor.items) {
     if (exclude.includes(item)) continue;
+    // DAS legt eigene Gegenstände für Standardaktionen an – die sind schon im Ordner „Standardaktionen“
+    if (isDasBasicItem(item)) continue;
     // InventoryDoll: Gegenstände aus Behältern, die der SL für den Kampf gesperrt hat, nicht anbieten
     if (reachable && item.system?.container && !reachable(item)) continue;
     const entries = entriesForItem(item, types);
