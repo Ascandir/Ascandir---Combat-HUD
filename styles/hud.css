@@ -958,7 +958,6 @@ body.ach-hide-ui #players {
 .ach-res-col {
   align-self: flex-end;
   display: flex;
-  margin-left: -4px;
 }
 .ach-resources {
   width: 36px;
@@ -1568,6 +1567,7 @@ body.ach-hide-ui #players {
   position: relative;
   width: 0;
   padding-top: 49px;
+  margin-right: -8px; /* belegt keinen eigenen Abstand: Knopf und Bewegung haben denselben Abstand zum Portrait */
 }
 .ach-res-col.is-empty .ach-res-empty {
   width: 0;
@@ -1584,4 +1584,18 @@ body.ach-hide-ui #players {
 .ach-hud.ach-flip .ach-res-col.is-empty .ach-nonlethal {
   left: auto;
   right: 0;
+}
+
+/* Eingeklappt: Licht-Punkt über dem Ausklapp-Knopf statt auf dem Namen */
+.ach-hud.ach-min .ach-portrait {
+  overflow: visible;
+}
+.ach-hud.ach-min .ach-light {
+  top: auto;
+  left: calc(100% + 1px);
+  bottom: 30px;
+}
+.ach-hud.ach-flip.ach-min .ach-light {
+  left: auto;
+  right: calc(100% + 1px);
 }
