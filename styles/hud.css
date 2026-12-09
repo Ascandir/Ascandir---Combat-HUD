@@ -304,17 +304,15 @@ body.ach-hide-ui #players {
   pointer-events: auto;
 }
 .ach-light i {
-  display: block;
-  width: 1em;
-  height: 1em;
-  margin: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: auto !important;
+  margin: 0 !important;
   padding: 0;
   line-height: 1;
   text-align: center;
-}
-.ach-light i::before {
-  display: block;
-  line-height: 1;
 }
 .ach-light[data-light="bright"] { color: #ffd65a; box-shadow: 0 0 8px rgba(255, 214, 90, 0.7), 0 1px 3px #000; }
 .ach-light[data-light="dim"] { color: #c8b98a; }
