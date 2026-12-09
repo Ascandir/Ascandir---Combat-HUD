@@ -425,33 +425,20 @@ export class CombatHud {
     const actor = this.actor;
     const mode = this.token.document.movementAction ?? "walk";
     const speed = speedOf(actor, mode);
-    const grid = canvas.scene?.grid?.distance || 5;
     const dashes = Movement.dashes(this.token.id);
     const total = speed * (1 + dashes);
     const spent = Movement.spent(this.token.id);
     const left = Math.max(0, total - spent);
-    const baseSq = Math.max(0, Math.round(speed / grid));
-    const totalSq = Math.max(0, Math.round(total / grid));
-    const leftSq = Math.max(0, Math.floor(left / grid + 1e-6));
-    const over = Math.max(0, spent - total);
+    const over = spent > total;
     const inCombat = !!game.combat?.started;
-
-    let cells = "";
-    if (totalSq <= 36) {
-      for (let i = totalSq - 1; i >= 0; i--) {
-        const isDash = i >= baseSq;
-        const spentCell = i >= leftSq;
-        cells += `<span class="ach-sq ${isDash ? "dash" : ""} ${spentCell ? "spent" : ""}"></span>`;
-      }
-    } else {
-      cells = `<span class="ach-movebar" style="--pct:${total ? left / total : 0}"></span>`;
-    }
+    const units = canvas.scene?.grid?.units || "ft";
     const icon = { fly: "fa-dove", swim: "fa-water", climb: "fa-mountain", burrow: "fa-worm" }[mode] ?? (this.mountDoc ? "fa-horse" : "fa-person-walking");
+    // Kompakt: nur die verbleibende Strecke (im Kampf) bzw. die Bewegungsrate
     return `
-      <section class="ach-movement ${over ? "over" : ""}" data-tip="${esc(t("Move.Tip", { left: Math.round(left), total, units: canvas.scene?.grid?.units ?? "ft" }))}">
-        <div class="ach-move-cells ${totalSq > 10 ? "two-col" : ""}">${cells}</div>
-        <div class="ach-move-num"><b>${inCombat ? leftSq : totalSq}</b><i class="fas ${icon}"></i></div>
-        <div class="ach-move-total">${Math.round(inCombat ? left : total)}</div>
+      <section class="ach-movement ${over ? "over" : ""} ${dashes ? "dashed" : ""}" data-tip="${esc(t("Move.Tip", { left: Math.round(left), total, units }))}">
+        <i class="fas ${icon}"></i>
+        <b>${Math.round(inCombat ? left : total)}</b>
+        <small>${esc(units)}</small>
       </section>`;
   }
 

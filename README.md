@@ -29,7 +29,7 @@ Falls Argon noch aktiv ist, solltest du es deaktivieren, sonst liegen zwei HUDs 
 - Ein Klick aufs Bild öffnet den Charakterbogen.
 - Darüber liegt die Leiste **Rettungswürfe / Fertigkeiten / Werkzeuge**. Ein Klick klappt die Liste auf, und ein Klick auf einen Wert würfelt.
 
-**Bewegung**: Zeigt die verbleibende Bewegung im aktuellen Zug als Felder. Mit „Spurten“ kommen orangefarbene Felder dazu.
+**Bewegung**: Kompaktes Feld mit der verbleibenden Strecke im aktuellen Zug (z. B. „30 FT“), orange nach Spurten, rot wenn überschritten.
 
 **Bereiche**: Aktion · Bonusaktion · *Reittier* · Reaktion · Spezial (bei NSCs zusätzlich Legendär/Hort/Mythisch)
 - **Waffe** aus dem aktiven Waffenset (Haupthand in Aktion, Nebenhand in Bonusaktion, Nahkampfwaffe als Gelegenheitsangriff in Reaktion).

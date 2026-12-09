@@ -539,78 +539,39 @@ body.ach-hide-ui #players {
   font-size: 12px;
 }
 
-/* ---------- Bewegung ---------- */
+/* ---------- Bewegung (kompakt: nur die Strecke) ---------- */
 .ach-movement {
   width: 56px;
-  min-height: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  padding: 6px 4px;
+  gap: 1px;
+  padding: 5px 2px 4px;
   background: var(--ach-bg-panel);
   border: 2px solid var(--ach-frame);
   border-radius: var(--ach-radius);
   box-shadow: var(--ach-frame-shadow);
+  line-height: 1;
 }
-.ach-move-cells {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 3px;
-  width: 30px;
-}
-.ach-move-cells.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-auto-flow: row;
-  align-content: end;
-  gap: 3px;
-  width: 44px;
-}
-.ach-sq {
-  height: 10px;
-  min-height: 10px;
-  flex: 0 0 10px;
-  background: radial-gradient(ellipse at center, #ffe3a3, var(--ach-move) 70%);
-  border: 1px solid #3a2109;
-  border-radius: 1px;
-  box-shadow: 0 0 5px rgba(240, 179, 74, 0.55);
-}
-.ach-sq.dash {
-  background: radial-gradient(ellipse at center, #ffc08f, var(--ach-move-dash) 70%);
-  box-shadow: 0 0 5px rgba(208, 102, 43, 0.55);
-}
-.ach-sq.spent {
-  background: var(--ach-move-spent);
-  box-shadow: none;
-  border-color: rgba(179, 131, 75, 0.35);
-}
-.ach-movebar {
-  flex: 1;
-  width: 14px;
-  border: 1px solid var(--ach-frame);
-  background: linear-gradient(0deg, var(--ach-move) calc(var(--pct) * 100%), var(--ach-move-spent) 0);
-}
-.ach-move-num {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 700;
-  font-size: 19px;
-  color: var(--ach-move);
-}
-.ach-move-num i {
+.ach-movement i {
   font-size: 12px;
   color: var(--ach-text);
 }
-.ach-move-total {
-  font-size: 11px;
+.ach-movement b {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ach-move);
+  text-shadow: 0 0 6px rgba(240, 179, 74, 0.45);
+}
+.ach-movement small {
+  font-size: 10px;
+  text-transform: uppercase;
   color: var(--ach-text-dim);
 }
-.ach-movement.over .ach-move-num {
+.ach-movement.dashed b {
+  color: var(--ach-move-dash);
+}
+.ach-movement.over b {
   color: #e04b3a;
 }
 
