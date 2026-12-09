@@ -146,7 +146,7 @@ export class CombatHud {
     this.root.innerHTML = `
       <div class="ach-body">
         ${this._portraitHTML()}
-        ${setting("showResources") ? this._resourcesHTML() : ""}
+        ${this._resourcesHTML()}
         <section class="ach-utilcol">
           ${this._utilHTML()}
           ${this._movementHTML()}
@@ -263,7 +263,7 @@ export class CombatHud {
     const dying = actor.type === "character" && (actor.system.attributes?.hp?.value ?? 1) <= 0;
 
     const effectIcons = (a, cls = "") => conditionsOf(a)
-      .map((e) => `<img class="ach-effect ${cls}" src="${esc(e.img)}" data-tip="${esc(e.name)}">`)
+      .map((e) => `<img class="ach-effect ${cls}" src="${esc(e.img)}" data-tip="${esc(t("Effects.RemoveTip", { name: e.name }))}" data-effect="${esc(e.uuid ?? "")}" data-statuses="${esc(e.statuses.join(","))}">`)
       .join("");
     const effects = effectIcons(actor);
 
@@ -365,6 +365,21 @@ export class CombatHud {
     }, 150);
   }
 
+  /** Initiative-Zeile in der Würfe-Liste (Bonus würfeln, im Kampf der aktuelle Wert). */
+  _initiativeRowHTML(who) {
+    const init = who.system.attributes?.init;
+    const bonus = Number(init?.total ?? init?.mod ?? 0) || 0;
+    const tok = who === this.actor ? this.token : this.mountDoc?.object;
+    const cb = game.combat?.combatants?.find?.((c) => c.tokenId === tok?.id);
+    const val = cb?.initiative;
+    return `
+      <div class="ach-row ach-row-init">
+        <span class="ach-cell-label"><i class="fas fa-dice-d20"></i> ${esc(t("Hud.InitiativeLabel"))}</span>
+        <button type="button" class="ach-roll ach-roll-init" data-action="initiative" data-who="${who === this.actor ? "rider" : "mount"}" data-tip="${esc(t("Hud.Initiative"))}">${bonus >= 0 ? "+" : ""}${bonus}</button>
+        <span class="ach-init-val">${val != null ? Math.round(val) : ""}</span>
+      </div>`;
+  }
+
   _drawerHTML() {
     const head = `
       <div class="ach-drawer-head" data-action="drawer">
@@ -402,11 +417,12 @@ export class CombatHud {
       <div class="ach-drawer">
         ${tabs}
         <div class="ach-drawer-cols">
-          <div class="ach-drawer-col">
+          <div class="ach-drawer-col ach-drawer-left">
             <div class="ach-col-head"><span>${esc(t("Drawer.Abilities"))}</span><span>${esc(t("Drawer.Check"))}</span><span>${esc(t("Drawer.Save"))}</span></div>
             ${abil}
+            ${this._initiativeRowHTML(who)}
             <div class="ach-col-head ach-col-head-tools"><span>${esc(t("Drawer.Tools"))}</span></div>
-            ${tools}
+            <div class="ach-tools-scroll">${tools}</div>
           </div>
           <div class="ach-drawer-col ach-drawer-skills">
             <div class="ach-col-head"><span>${esc(t("Drawer.Skills"))}</span><span>${esc(t("Drawer.Passive"))}</span></div>
@@ -425,20 +441,33 @@ export class CombatHud {
     const actor = this.actor;
     const mode = this.token.document.movementAction ?? "walk";
     const speed = speedOf(actor, mode);
+    const grid = canvas.scene?.grid?.distance || 5;
     const dashes = Movement.dashes(this.token.id);
     const total = speed * (1 + dashes);
     const spent = Movement.spent(this.token.id);
     const left = Math.max(0, total - spent);
-    const over = spent > total;
+    const baseSq = Math.max(0, Math.round(speed / grid));
+    const totalSq = Math.max(0, Math.round(total / grid));
+    const leftSq = Math.max(0, Math.floor(left / grid + 1e-6));
+    const over = Math.max(0, spent - total);
     const inCombat = !!game.combat?.started;
-    const units = canvas.scene?.grid?.units || "ft";
+
+    let cells = "";
+    if (totalSq <= 36) {
+      for (let i = totalSq - 1; i >= 0; i--) {
+        const isDash = i >= baseSq;
+        const spentCell = i >= leftSq;
+        cells += `<span class="ach-sq ${isDash ? "dash" : ""} ${spentCell ? "spent" : ""}"></span>`;
+      }
+    } else {
+      cells = `<span class="ach-movebar" style="--pct:${total ? left / total : 0}"></span>`;
+    }
     const icon = { fly: "fa-dove", swim: "fa-water", climb: "fa-mountain", burrow: "fa-worm" }[mode] ?? (this.mountDoc ? "fa-horse" : "fa-person-walking");
-    // Kompakt: nur die verbleibende Strecke (im Kampf) bzw. die Bewegungsrate
     return `
-      <section class="ach-movement ${over ? "over" : ""} ${dashes ? "dashed" : ""}" data-tip="${esc(t("Move.Tip", { left: Math.round(left), total, units }))}">
-        <i class="fas ${icon}"></i>
-        <b>${Math.round(inCombat ? left : total)}</b>
-        <small>${esc(units)}</small>
+      <section class="ach-movement ${over ? "over" : ""}" data-tip="${esc(t("Move.Tip", { left: Math.round(left), total, units: canvas.scene?.grid?.units ?? "ft" }))}">
+        <div class="ach-move-cells ${totalSq > 10 ? "two-col" : ""}">${cells}</div>
+        <div class="ach-move-num"><b>${inCombat ? leftSq : totalSq}</b><i class="fas ${icon}"></i></div>
+        <div class="ach-move-total">${Math.round(inCombat ? left : total)}</div>
       </section>`;
   }
 
@@ -695,6 +724,11 @@ export class CombatHud {
             <span class="ach-tile-label">${esc(e.label ?? e.item.name)}</span>
           </div>`;
       }
+      case "climb":
+        return `
+          <div class="ach-tile ach-tile-basic ach-tile-climb small" data-key="${tile.key}" data-tip="${esc(tile.entry.label)}">
+            <i class="${esc(tile.entry.icon || "fas fa-mountain")}"></i><span class="ach-tile-label">${esc(tile.entry.label)}</span>
+          </div>`;
       case "dismount":
         return `
           <div class="ach-tile ach-tile-cat ach-dismount" data-key="${tile.key}" data-tip="${esc(t("Mount.DismountTip"))}">
@@ -729,6 +763,15 @@ export class CombatHud {
     let body = "";
     if (cat.basic) {
       const tiles = cat.basic.map((action) => ({ kind: "basic", action, key: this.reg({ type: "basic", action, actor: cat.actor, mount: cat.mount, mountOf: cat.mountOf }) }));
+      // DAS: Klettern, nur wenn eine Wand/Decke neben dem Token ist
+      if (!cat.mountOf) {
+        const climb = dasClimbState(this.token);
+        if (dasClimbShown(climb)) {
+          for (const entry of dasClimbEntries(this.token)) {
+            tiles.push({ kind: "climb", entry, key: this.reg({ type: "climb", entry }) });
+          }
+        }
+      }
       body = `<div class="ach-group"><div class="ach-group-grid">${tiles.map((x) => this._tileHTML(x)).join("")}</div></div>`;
     } else {
       body = cat.groups.map((g) => {
@@ -792,8 +835,10 @@ export class CombatHud {
 
   /** Senkrechte Leiste am Portraitrand: Zauberplätze und Ressourcen-Pools. */
   _resourcesHTML() {
-    const { slots, res } = resourcesData(this.actor);
-    if (!slots.length && !res.length) return "";
+    const { slots, res } = setting("showResources") ? resourcesData(this.actor) : { slots: [], res: [] };
+    const nonLethal = dasNonLethal(this.actor);
+    const nlBtn = nonLethal === null ? "" : `<button type="button" class="ach-nonlethal ${nonLethal ? "is-on" : ""}" data-action="nonlethal" data-tip="${esc(t(nonLethal ? "Das.NonLethalOn" : "Das.NonLethalOff"))}"><i class="fas ${nonLethal ? "fa-hand-fist" : "fa-skull"}"></i></button>`;
+    if (!slots.length && !res.length) return nlBtn ? `<section class="ach-res-col">${nlBtn}</section>` : "";
     const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
     const gems = (value, max, cls) => Array.from({ length: max }, (_, i) => `<i class="ach-gem ${cls} ${i < value ? "on" : ""}"></i>`).join("");
     const icons = (value, max, kind) => Array.from({ length: max }, (_, i) => `<i class="${RESOURCE_ICONS[kind]} ach-res-ico ${kind} ${i < value ? "on" : ""}"></i>`).join("");
@@ -811,37 +856,18 @@ export class CombatHud {
         : icons(r.value, r.max, r.kind);
       groups.push(`<div class="ach-res-group" data-tip="${esc(`${r.name}: ${r.value}/${r.max}`)}"><div class="ach-res-grid">${body}</div></div>`);
     }
-    return `<section class="ach-res-col"><div class="ach-resources">${groups.join("")}</div></section>`;
+    return `<section class="ach-res-col">${nlBtn}<div class="ach-resources">${groups.join("")}</div></section>`;
   }
 
   _utilHTML() {
-    const c = game.combat;
-    const combatant = c?.combatants?.find?.((cb) => cb.tokenId === this.token.id) ?? null;
-    const ini = combatant?.initiative;
-    const btn = (action, icon, tip, extra = "") => `<button type="button" data-action="${action}" data-tip="${esc(tip)}">${extra || `<i class="${icon}"></i>`}</button>`;
-    let html = btn("sheet-rider", "fas fa-scroll", t("Hud.Sheet"));
-    html += btn("initiative", "fas fa-dice-d20", ini != null ? t("Hud.InitiativeValue", { value: ini }) : t("Hud.Initiative"),
-      ini != null ? `<i class="fas fa-dice-d20"></i><b>${Math.round(ini)}</b>` : "");
-    if (!c?.started) {
-      html += btn("short-rest", "fas fa-mug-hot", loc("DND5E.REST.Short.Label") || t("Hud.ShortRest"));
-      html += btn("long-rest", "fas fa-campground", loc("DND5E.REST.Long.Label") || t("Hud.LongRest"));
-    }
-    // DAS: Klettern (nur wenn eine Wand/Decke daneben ist) und nicht-tödliche Angriffe
-    const climb = dasClimbState(this.token);
-    if (dasClimbShown(climb)) {
-      this._climbEntries = dasClimbEntries(this.token);
-      const menu = this.climbOpen && this._climbEntries.length
-        ? `<div class="ach-climb-menu">${this._climbEntries.map((e, i) => `<button type="button" data-action="climb-entry" data-index="${i}"><i class="${esc(e.icon)}"></i> ${esc(e.label)}</button>`).join("")}</div>`
-        : "";
-      html += `<div class="ach-climb-wrap">${menu}<button type="button" class="${climb.climbing ? "is-on" : ""}" data-action="climb" data-tip="${esc(t(climb.climbing ? "Das.ClimbMenu" : "Das.Climb"))}"><i class="fas ${climb.onCeiling ? "fa-spider" : "fa-mountain"}"></i></button></div>`;
-    } else {
-      this.climbOpen = false;
-    }
-    const nonLethal = dasNonLethal(this.actor);
-    if (nonLethal !== null) {
-      html += `<button type="button" class="${nonLethal ? "is-on" : ""}" data-action="nonlethal" data-tip="${esc(t(nonLethal ? "Das.NonLethalOn" : "Das.NonLethalOff"))}"><i class="fas ${nonLethal ? "fa-hand-fist" : "fa-skull"}"></i></button>`;
-    }
-    return `<div class="ach-util">${html}</div>`;
+    if (game.combat?.started) return "";
+    const menu = this.restOpen
+      ? `<div class="ach-rest-menu">
+          <button type="button" data-action="short-rest"><i class="fas fa-mug-hot"></i> ${esc(t("Hud.ShortRest"))}</button>
+          <button type="button" data-action="long-rest"><i class="fas fa-campground"></i> ${esc(t("Hud.LongRest"))}</button>
+        </div>`
+      : "";
+    return `<div class="ach-util"><div class="ach-rest-wrap">${menu}<button type="button" class="${this.restOpen ? "is-on" : ""}" data-action="rest" data-tip="${esc(t("Hud.Rest"))}"><i class="fas fa-campground"></i></button></div></div>`;
   }
 
   _sideHTML() {
@@ -923,22 +949,16 @@ export class CombatHud {
         if (who?.testUserPermission?.(game.user, "OBSERVER")) who.sheet.render(true);
         return;
       }
-      case "climb":
-        this.climbOpen = !this.climbOpen;
+      case "rest":
+        this.restOpen = !this.restOpen;
         return this.render(true);
-      case "climb-entry": {
-        const entry = this._climbEntries?.[Number(actionEl.dataset.index)];
-        this.climbOpen = false;
-        this.render(true);
-        return entry?.run?.(ev);
-      }
       case "nonlethal":
         await dasSetNonLethal(this.actor, !dasNonLethal(this.actor));
         return this.render(true);
       case "sheet-rider":
         return this.actor.sheet?.render(true);
       case "initiative":
-        return this._rollInitiative(ev);
+        return actionEl.dataset.who === "mount" ? this.mountActor?.rollInitiativeDialog?.({ event: ev }) : this._rollInitiative(ev);
       case "death":
         return roll(this.actor, "death", null, ev);
       case "toggle-used": {
@@ -956,8 +976,12 @@ export class CombatHud {
       case "end-turn":
         return game.combat?.nextTurn();
       case "short-rest":
+        this.restOpen = false;
+        this.render(true);
         return this.actor.shortRest?.();
       case "long-rest":
+        this.restOpen = false;
+        this.render(true);
         return this.actor.longRest?.();
     }
   }
@@ -1002,6 +1026,11 @@ export class CombatHud {
         return this._useBasic(obj);
       case "macro":
         return obj.macro?.execute?.();
+      case "climb":
+        this.hideTip();
+        this.flyout = null;
+        this.render(true);
+        return obj.entry?.run?.(ev);
       case "dismount":
         this.hideTip();
         try {
@@ -1103,6 +1132,11 @@ export class CombatHud {
   }
 
   _onRightClick(ev) {
+    const eff = ev.target.closest(".ach-effect[data-effect]");
+    if (eff) {
+      ev.preventDefault();
+      return this._removeEffect(eff);
+    }
     const drop = ev.target.closest("[data-drop]");
     if (drop && drop.dataset.drop.includes(":")) {
       ev.preventDefault();
@@ -1119,6 +1153,29 @@ export class CombatHud {
       }
       const doc = obj.entry.activity && obj.entry.activity.sheet ? obj.entry.activity : obj.entry.item;
       if (obj.entry.item?.testUserPermission?.(game.user, "OBSERVER")) (doc.sheet ?? obj.entry.item.sheet)?.render(true);
+    }
+  }
+
+  /** Rechtsklick auf einen Zustand: entfernen (Zustände über toggleStatusEffect, sonst den Effekt löschen). */
+  async _removeEffect(el) {
+    this.hideTip();
+    try {
+      const effect = el.dataset.effect ? await fromUuid(el.dataset.effect) : null;
+      const actor = effect?.target ?? effect?.parent ?? null;
+      if (effect && !effect.isOwner) return ui.notifications.warn(t("Warn.NotOwner"));
+      const statuses = (el.dataset.statuses || "").split(",").filter(Boolean);
+      const owner = actor instanceof Actor ? actor : this.actor;
+      if (statuses.length && effect?.parent === owner && owner?.toggleStatusEffect) {
+        for (const id of statuses) await owner.toggleStatusEffect(id, { active: false });
+        if (effect && !effect.deleted && owner.effects.get(effect.id)) await effect.delete();
+      } else if (effect?.parent instanceof Item) {
+        // Effekt kommt von einem Gegenstand (z. B. Rüstung): abschalten statt löschen
+        await effect.update({ disabled: true });
+      } else {
+        await effect?.delete();
+      }
+    } catch (err) {
+      console.error(`${ID} |`, err);
     }
   }
 
@@ -1336,7 +1393,7 @@ function conditionsOf(actor) {
     const key = `${e.name}|${img}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ name: e.name, img });
+    out.push({ name: e.name, img, uuid: e.uuid, statuses: [...(e.statuses ?? [])] });
   }
   return out.slice(0, 16);
 }

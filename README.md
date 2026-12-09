@@ -29,7 +29,7 @@ Falls Argon noch aktiv ist, solltest du es deaktivieren, sonst liegen zwei HUDs 
 - Ein Klick aufs Bild öffnet den Charakterbogen.
 - Darüber liegt die Leiste **Rettungswürfe / Fertigkeiten / Werkzeuge**. Ein Klick klappt die Liste auf, und ein Klick auf einen Wert würfelt.
 
-**Bewegung**: Kompaktes Feld mit der verbleibenden Strecke im aktuellen Zug (z. B. „30 FT“), orange nach Spurten, rot wenn überschritten.
+**Bewegung**: Zeigt die verbleibende Bewegung im aktuellen Zug als Felder. Mit „Spurten“ kommen orangefarbene Felder dazu.
 
 **Bereiche**: Aktion · Bonusaktion · *Reittier* · Reaktion · Spezial (bei NSCs zusätzlich Legendär/Hort/Mythisch)
 - **Waffe** aus dem aktiven Waffenset (Haupthand in Aktion, Nebenhand in Bonusaktion, Nahkampfwaffe als Gelegenheitsangriff in Reaktion).
@@ -48,7 +48,9 @@ Falls Argon noch aktiv ist, solltest du es deaktivieren, sonst liegen zwei HUDs 
 
 **Waffensets I–III** (zwischen Portrait und Würfe-Leiste): Waffe aus dem Charakterbogen auf ein Feld ziehen, Rechtsklick leert es. Beim Wechsel wird automatisch an- bzw. abgelegt.
 
-**Knöpfe über der Bewegung**: Charakterbogen, Initiative würfeln (zeigt danach den Wert), Kurze und Lange Rast (außerhalb des Kampfes).
+**Rast-Knopf über der Bewegung** (außerhalb des Kampfes): öffnet ein Menü mit Kurzer und Langer Rast. Initiative würfelst du in der Würfe-Liste (zwischen Attributen und Werkzeugen), den Charakterbogen öffnet ein Klick aufs Portrait.
+
+**Zustände**: Rechtsklick auf ein Zustandssymbol entfernt den Zustand.
 
 **Zug beenden** erscheint am Ende der Leiste, wenn du dran bist. Mit dem kleinen Pfeil lässt sich das HUD einklappen.
 
@@ -85,8 +87,8 @@ Ist **DAS · Core** aktiv, nutzt das HUD automatisch dessen Regeln (SL-Einstellu
 - Verstecken außerhalb des Kampfes nutzt die Furtivität von DAS (wie der Schleichen-Knopf der DAS-Leiste), im Kampf die DAS-Aktion „Verstecken“.
 - Suchen, Spurten, Rückzug, Ausweichen, Helfen und Vorbereiten laufen dann über die Aktions-Gegenstände von DAS. DAS rechnet Licht, Sicht und Furtivität selbst aus (z. B. ob man sich im hellen Licht überhaupt verstecken kann).
 - Oben links im Portrait erscheint ein **Licht-Punkt**: Sonne (hell), Halbmond (dämmrig), Mond (dunkel), violett (magische Dunkelheit). Beim Überfahren erklärt DAS, was das bedeutet.
-- **Klettern**: Steht der Token an einer Wand, erscheint über der Bewegung ein Berg-Knopf mit den Klettermöglichkeiten von DAS (hochklettern, Decke, runter, loslassen).
-- **Nicht-tödlich**: Ein Knopf über der Bewegung schaltet nicht-tödliche Angriffe ein/aus (Faust = nicht-tödlich, Totenkopf = tödlich).
+- **Klettern**: Steht der Token an einer Wand, erscheinen im Ordner „Standardaktionen“ die Klettermöglichkeiten von DAS (hochklettern, Decke, runter, loslassen).
+- **Nicht-tödlich**: Ein Knopf rechts neben den Waffensets (über der Ressourcenleiste) schaltet nicht-tödliche Angriffe ein/aus (Faust = nicht-tödlich, Totenkopf = tödlich).
 - Alle Aktionen laufen über DAS (inkl. Antimagie-Prüfung), die DAS-Aktions-Gegenstände tauchen nicht doppelt in „Merkmal nutzen“ auf.
 
 Ohne aktives DAS gelten automatisch wieder die HUD-Regeln.

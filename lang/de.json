@@ -30,7 +30,9 @@
       "InitiativeDone": "Initiative ist schon gewürfelt ({value}).",
       "ExtraAction": "{name} erhält durch Tatendrang eine zusätzliche Aktion.",
       "ExtraActionTip": "Zusätzliche Aktion durch Tatendrang",
-      "AttacksTip": "Angriffsaktion: {made} von {max} Angriffen gemacht"
+      "AttacksTip": "Angriffsaktion: {made} von {max} Angriffen gemacht",
+      "Rest": "Rasten",
+      "InitiativeLabel": "Initiative"
     },
     "Portrait": {
       "HP": "TP",
@@ -324,6 +326,9 @@
       "ClimbMenu": "Klettern: Möglichkeiten",
       "NonLethalOff": "Angriffe sind tödlich – klicken für nicht-tödlich (Gegner bei 0 TP bewusstlos statt tot)",
       "NonLethalOn": "Angriffe sind nicht-tödlich – klicken für tödlich"
+    },
+    "Effects": {
+      "RemoveTip": "{name} – Rechtsklick entfernt"
     }
   }
 }

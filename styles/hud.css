@@ -279,7 +279,7 @@ body.ach-hide-ui #players {
   position: absolute;
   top: 7px;
   right: 7px;
-  left: 38px;
+  left: 45px;
   display: flex;
   flex-direction: row-reverse;
   flex-wrap: wrap;
@@ -292,11 +292,11 @@ body.ach-hide-ui #players {
   top: 7px;
   left: 7px;
   z-index: 2;
-  width: 26px;
-  height: 26px;
+  width: 33px;
+  height: 33px;
   display: grid;
   place-items: center;
-  font-size: 14px;
+  font-size: 18px;
   border: 1px solid var(--ach-frame-hi);
   border-radius: 50%;
   background: radial-gradient(circle at 40% 35%, rgba(60, 40, 20, 0.95), rgba(10, 6, 3, 0.95));
@@ -539,39 +539,78 @@ body.ach-hide-ui #players {
   font-size: 12px;
 }
 
-/* ---------- Bewegung (kompakt: nur die Strecke) ---------- */
+/* ---------- Bewegung ---------- */
 .ach-movement {
   width: 56px;
+  min-height: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
-  padding: 5px 2px 4px;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 6px 4px;
   background: var(--ach-bg-panel);
   border: 2px solid var(--ach-frame);
   border-radius: var(--ach-radius);
   box-shadow: var(--ach-frame-shadow);
-  line-height: 1;
 }
-.ach-movement i {
+.ach-move-cells {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  width: 30px;
+}
+.ach-move-cells.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: row;
+  align-content: end;
+  gap: 3px;
+  width: 44px;
+}
+.ach-sq {
+  height: 10px;
+  min-height: 10px;
+  flex: 0 0 10px;
+  background: radial-gradient(ellipse at center, #ffe3a3, var(--ach-move) 70%);
+  border: 1px solid #3a2109;
+  border-radius: 1px;
+  box-shadow: 0 0 5px rgba(240, 179, 74, 0.55);
+}
+.ach-sq.dash {
+  background: radial-gradient(ellipse at center, #ffc08f, var(--ach-move-dash) 70%);
+  box-shadow: 0 0 5px rgba(208, 102, 43, 0.55);
+}
+.ach-sq.spent {
+  background: var(--ach-move-spent);
+  box-shadow: none;
+  border-color: rgba(179, 131, 75, 0.35);
+}
+.ach-movebar {
+  flex: 1;
+  width: 14px;
+  border: 1px solid var(--ach-frame);
+  background: linear-gradient(0deg, var(--ach-move) calc(var(--pct) * 100%), var(--ach-move-spent) 0);
+}
+.ach-move-num {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--ach-move);
+}
+.ach-move-num i {
   font-size: 12px;
   color: var(--ach-text);
 }
-.ach-movement b {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ach-move);
-  text-shadow: 0 0 6px rgba(240, 179, 74, 0.45);
-}
-.ach-movement small {
-  font-size: 10px;
-  text-transform: uppercase;
+.ach-move-total {
+  font-size: 11px;
   color: var(--ach-text-dim);
 }
-.ach-movement.dashed b {
-  color: var(--ach-move-dash);
-}
-.ach-movement.over b {
+.ach-movement.over .ach-move-num {
   color: #e04b3a;
 }
 
@@ -1105,10 +1144,10 @@ body.ach-hide-ui #players {
   border-color: var(--ach-frame-hi);
   box-shadow: 0 0 8px rgba(240, 201, 131, 0.55), var(--ach-shadow);
 }
-.ach-climb-wrap {
+.ach-rest-wrap {
   position: relative;
 }
-.ach-climb-menu {
+.ach-rest-menu {
   position: absolute;
   bottom: 0;
   left: calc(100% + 6px);
@@ -1123,11 +1162,11 @@ body.ach-hide-ui #players {
   border-radius: var(--ach-radius);
   box-shadow: var(--ach-frame-shadow);
 }
-.ach-hud.ach-flip .ach-climb-menu {
+.ach-hud.ach-flip .ach-rest-menu {
   left: auto;
   right: calc(100% + 6px);
 }
-.ach-climb-menu button {
+.ach-rest-menu button {
   width: auto !important;
   height: 28px !important;
   justify-content: flex-start !important;
@@ -1389,7 +1428,7 @@ body.ach-hide-ui #players {
   left: -30px;
 }
 .ach-hud.ach-flip .ach-effects {
-  right: 38px;
+  right: 45px;
   left: 7px;
   flex-direction: row;
 }
@@ -1436,4 +1475,76 @@ body.ach-hide-ui #players {
   font-style: italic;
   opacity: 0.8;
   margin: 0;
+}
+
+/* ---------- Nicht-tödlich (neben den Waffensets) ---------- */
+.ach-res-col {
+  flex-direction: column;
+  gap: 4px;
+}
+.ach-nonlethal {
+  width: 36px;
+  height: 42px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  color: var(--ach-text);
+  background: var(--ach-bg-panel);
+  border: 2px solid var(--ach-frame);
+  border-radius: var(--ach-radius);
+  box-shadow: var(--ach-frame-shadow);
+}
+.ach-nonlethal.is-on {
+  color: var(--ach-frame-hi);
+  border-color: var(--ach-frame-hi);
+  box-shadow: 0 0 8px rgba(240, 201, 131, 0.55), var(--ach-shadow);
+}
+
+/* ---------- Würfe-Liste: Höhe richtet sich nach den Fertigkeiten, Werkzeuge scrollen ---------- */
+.ach-drawer {
+  max-height: none;
+  overflow: visible;
+}
+.ach-drawer-cols {
+  align-items: stretch;
+  min-height: 300px;
+}
+.ach-drawer-left {
+  position: relative;
+}
+.ach-drawer-left > * {
+  flex: 0 0 auto;
+}
+.ach-drawer-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  contain: size;
+}
+.ach-tools-scroll {
+  flex: 1 1 0 !important;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 3px;
+}
+.ach-row-init {
+  margin-top: 6px;
+  border-top: 2px solid var(--ach-ink);
+  padding-top: 3px;
+}
+.ach-row-init .ach-cell-label i {
+  font-size: 11px;
+  margin-right: 3px;
+}
+.ach-init-val {
+  text-align: center;
+  font-weight: 700;
+}
+.ach-effect[data-effect] {
+  cursor: context-menu;
+}
+.ach-tile-climb > i {
+  color: var(--ach-frame-hi);
 }

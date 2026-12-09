@@ -30,7 +30,9 @@
       "InitiativeDone": "Initiative already rolled ({value}).",
       "ExtraAction": "{name} gains an additional action from Action Surge.",
       "ExtraActionTip": "Additional action from Action Surge",
-      "AttacksTip": "Attack action: {made} of {max} attacks made"
+      "AttacksTip": "Attack action: {made} of {max} attacks made",
+      "Rest": "Rest",
+      "InitiativeLabel": "Initiative"
     },
     "Portrait": {
       "HP": "HP",
@@ -324,6 +326,9 @@
       "ClimbMenu": "Climbing: options",
       "NonLethalOff": "Attacks are lethal – click for non-lethal (foes at 0 HP fall unconscious instead of dying)",
       "NonLethalOn": "Attacks are non-lethal – click for lethal"
+    },
+    "Effects": {
+      "RemoveTip": "{name} – right-click to remove"
     }
   }
 }
