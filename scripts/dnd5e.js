@@ -407,7 +407,7 @@ export async function postBasicAction(actor, action, { mountOf = null } = {}) {
 }
 
 /** Zustand setzen, falls es ihn gibt und der Spieler den Akteur besitzt. */
-async function setStatus(actor, id) {
+export async function setStatus(actor, id) {
   if (!actor.isOwner || !CONFIG.statusEffects?.some((s) => s.id === id)) return;
   if (actor.statuses?.has?.(id)) return;
   await actor.toggleStatusEffect(id, { active: true });

@@ -5,7 +5,7 @@
 import { ID, t, loc, esc, setting } from "./const.js";
 import {
   resourcesData, RESOURCE_ICONS, ACTIVATION, economyOf, activationOf, entriesForItem, collect, spellGroups, quantityOf, rangeOf,
-  describeActor, speedOf, stats, drawerData, roll, BASIC_ACTIONS, MOUNT_BASIC, postBasicAction, tooltipData
+  describeActor, speedOf, stats, drawerData, roll, setStatus, BASIC_ACTIONS, MOUNT_BASIC, postBasicAction, tooltipData
 } from "./dnd5e.js";
 import { getMountOf } from "./mount.js";
 import { useDas, dasLight, dasBasicAction, dasUse, dasClimbState, dasClimbShown, dasClimbEntries, dasNonLethal, dasSetNonLethal } from "./das.js";
@@ -1069,6 +1069,8 @@ export class CombatHud {
     // DAS-Regeln: DAS führt die Aktion selbst aus (Licht, Sicht, Furtivität …); sonst die HUD-Regeln
     const byDas = await dasBasicAction(actor, mountOf ? null : this.token, action.id, null);
     if (!byDas) await postBasicAction(actor, action, { mountOf });
+    // DAS rechnet z. B. Ausweichen nur intern ab – den sichtbaren Zustand (Ausweichend) setzen wir zusätzlich
+    else if (action.status) await setStatus(actor, action.status);
     this.consume(actor, action.economy, mount);
     this.flyout = null;
     this.render();
