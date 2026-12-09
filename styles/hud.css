@@ -1548,3 +1548,7 @@ body.ach-hide-ui #players {
 .ach-tile-climb > i {
   color: var(--ach-frame-hi);
 }
+
+.ach-resources.ach-res-empty {
+  visibility: hidden;
+}
