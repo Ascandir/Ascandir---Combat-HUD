@@ -8,7 +8,7 @@ import {
   describeActor, speedOf, stats, drawerData, roll, BASIC_ACTIONS, MOUNT_BASIC, postBasicAction, tooltipData
 } from "./dnd5e.js";
 import { getMountOf } from "./mount.js";
-import { useDas, dasLight, dasBasicAction } from "./das.js";
+import { useDas, dasLight, dasBasicAction, dasUse, dasClimbState, dasClimbShown, dasClimbEntries, dasNonLethal, dasSetNonLethal } from "./das.js";
 import { Movement } from "./movement.js";
 import { getTheme } from "./themes.js";
 
@@ -839,6 +839,21 @@ export class CombatHud {
       html += btn("short-rest", "fas fa-mug-hot", loc("DND5E.REST.Short.Label") || t("Hud.ShortRest"));
       html += btn("long-rest", "fas fa-campground", loc("DND5E.REST.Long.Label") || t("Hud.LongRest"));
     }
+    // DAS: Klettern (nur wenn eine Wand/Decke daneben ist) und nicht-tödliche Angriffe
+    const climb = dasClimbState(this.token);
+    if (dasClimbShown(climb)) {
+      this._climbEntries = dasClimbEntries(this.token);
+      const menu = this.climbOpen && this._climbEntries.length
+        ? `<div class="ach-climb-menu">${this._climbEntries.map((e, i) => `<button type="button" data-action="climb-entry" data-index="${i}"><i class="${esc(e.icon)}"></i> ${esc(e.label)}</button>`).join("")}</div>`
+        : "";
+      html += `<div class="ach-climb-wrap">${menu}<button type="button" class="${climb.climbing ? "is-on" : ""}" data-action="climb" data-tip="${esc(t(climb.climbing ? "Das.ClimbMenu" : "Das.Climb"))}"><i class="fas ${climb.onCeiling ? "fa-spider" : "fa-mountain"}"></i></button></div>`;
+    } else {
+      this.climbOpen = false;
+    }
+    const nonLethal = dasNonLethal(this.actor);
+    if (nonLethal !== null) {
+      html += `<button type="button" class="${nonLethal ? "is-on" : ""}" data-action="nonlethal" data-tip="${esc(t(nonLethal ? "Das.NonLethalOn" : "Das.NonLethalOff"))}"><i class="fas ${nonLethal ? "fa-hand-fist" : "fa-skull"}"></i></button>`;
+    }
     return `<div class="ach-util">${html}</div>`;
   }
 
@@ -921,6 +936,18 @@ export class CombatHud {
         if (who?.testUserPermission?.(game.user, "OBSERVER")) who.sheet.render(true);
         return;
       }
+      case "climb":
+        this.climbOpen = !this.climbOpen;
+        return this.render(true);
+      case "climb-entry": {
+        const entry = this._climbEntries?.[Number(actionEl.dataset.index)];
+        this.climbOpen = false;
+        this.render(true);
+        return entry?.run?.(ev);
+      }
+      case "nonlethal":
+        await dasSetNonLethal(this.actor, !dasNonLethal(this.actor));
+        return this.render(true);
       case "sheet-rider":
         return this.actor.sheet?.render(true);
       case "initiative":
@@ -1006,8 +1033,8 @@ export class CombatHud {
     let result;
     try {
       result = entry.activity && !entry.multi
-        ? await entry.activity.use({ event: ev }, { event: ev })
-        : await entry.item.use?.({ event: ev, legacy: false }, { event: ev });
+        ? await dasUse(entry.activity, { event: ev }, { event: ev })
+        : await dasUse(entry.item, { event: ev, legacy: false }, { event: ev });
     } catch (err) {
       console.error(`${ID} |`, err);
       return;

@@ -305,18 +305,25 @@
       },
       "ruleSource": {
         "Name": "Rules for basic actions",
-        "Hint": "'HUD': as before (own rolls, DC settings below). 'DAS': if Darshyne's Automation Suite (DAS · Core) is active, Hide, Search, Dash, Disengage, Dodge, Help and Ready run through DAS – with its light, vision and stealth rules. Without an active DAS the HUD rules apply automatically.",
+        "Hint": "'Automatic' (default): if Darshyne's Automation Suite (DAS · Core) is active, Hide, Search, Dash, Disengage, Dodge, Help and Ready run through DAS – with its light, vision and stealth rules – plus light indicator, climbing and non-lethal attacks. 'HUD': always the HUD's own rules (DC settings below). 'DAS': same as Automatic.",
         "hud": "HUD (default)",
-        "das": "DAS – Darshyne's Automation Suite"
+        "das": "DAS – Darshyne's Automation Suite",
+        "auto": "Automatic (DAS when active)"
       },
       "showLight": {
         "Name": "Show light indicator",
-        "Hint": "Shows in the top-left of the portrait how bright it is at the token (bright, dim, dark, magical darkness). Only when rules are set to 'DAS' and DAS is active."
+        "Hint": "Shows in the top-left of the portrait how bright it is at the token. Only when DAS is active and rules aren't set to 'HUD'."
       }
     },
     "Res": {
       "Slot": "Spell slots level {level}: {value}/{max}",
       "Pact": "Pact magic (level {level}): {value}/{max}"
+    },
+    "Das": {
+      "Climb": "Climb (wall nearby)",
+      "ClimbMenu": "Climbing: options",
+      "NonLethalOff": "Attacks are lethal – click for non-lethal (foes at 0 HP fall unconscious instead of dying)",
+      "NonLethalOn": "Attacks are non-lethal – click for lethal"
     }
   }
 }

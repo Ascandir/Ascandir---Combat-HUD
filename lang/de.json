@@ -305,18 +305,25 @@
       },
       "ruleSource": {
         "Name": "Regeln für Standardaktionen",
-        "Hint": "„HUD“: wie bisher (eigene Würfe, SG-Einstellungen unten). „DAS“: Ist Darshyne's Automation Suite (DAS · Core) aktiv, laufen Verstecken, Suchen, Spurten, Rückzug, Ausweichen, Helfen und Vorbereiten über DAS – mit dessen Licht-, Sicht- und Furtivitätsregeln. Ohne aktives DAS gelten automatisch die HUD-Regeln.",
+        "Hint": "„Automatisch“ (Standard): Ist Darshyne's Automation Suite (DAS · Core) aktiv, laufen Verstecken, Suchen, Spurten, Rückzug, Ausweichen, Helfen und Vorbereiten über DAS – mit dessen Licht-, Sicht- und Furtivitätsregeln – und es gibt Licht-Punkt, Klettern und nicht-tödliche Angriffe. „HUD“: immer die eigenen HUD-Regeln (SG-Einstellungen unten). „DAS“: wie Automatisch.",
         "hud": "HUD (Standard)",
-        "das": "DAS – Darshyne's Automation Suite"
+        "das": "DAS – Darshyne's Automation Suite",
+        "auto": "Automatisch (DAS, wenn aktiv)"
       },
       "showLight": {
         "Name": "Licht-Punkt anzeigen",
-        "Hint": "Zeigt oben links im Portrait, wie hell es am Token gerade ist (hell, dämmrig, dunkel, magische Dunkelheit). Nur wenn die Regeln auf „DAS“ stehen und DAS aktiv ist."
+        "Hint": "Zeigt oben links im Portrait, wie hell es am Token gerade ist (hell, dämmrig, dunkel, magische Dunkelheit). Nur wenn DAS aktiv ist und die Regeln nicht auf „HUD“ stehen."
       }
     },
     "Res": {
       "Slot": "Zauberplätze Grad {level}: {value}/{max}",
       "Pact": "Paktmagie (Grad {level}): {value}/{max}"
+    },
+    "Das": {
+      "Climb": "Klettern (Wand in der Nähe)",
+      "ClimbMenu": "Klettern: Möglichkeiten",
+      "NonLethalOff": "Angriffe sind tödlich – klicken für nicht-tödlich (Gegner bei 0 TP bewusstlos statt tot)",
+      "NonLethalOn": "Angriffe sind nicht-tödlich – klicken für tödlich"
     }
   }
 }

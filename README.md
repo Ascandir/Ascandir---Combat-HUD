@@ -81,10 +81,13 @@ Sobald dein Charakter aufgesessen ist:
 
 ## Darshyne's Automation Suite (DAS)
 
-Ist **DAS · Core** aktiv, kann der SL unter **„Regeln für Standardaktionen“** auf **DAS** umstellen:
-- Verstecken, Suchen, Spurten, Rückzug, Ausweichen, Helfen und Vorbereiten laufen dann über die Aktions-Gegenstände von DAS. DAS rechnet Licht, Sicht und Furtivität selbst aus (z. B. ob man sich im hellen Licht überhaupt verstecken kann).
+Ist **DAS · Core** aktiv, nutzt das HUD automatisch dessen Regeln (SL-Einstellung **„Regeln für Standardaktionen“**: Automatisch / HUD / DAS):
+- Verstecken außerhalb des Kampfes nutzt die Furtivität von DAS (wie der Schleichen-Knopf der DAS-Leiste), im Kampf die DAS-Aktion „Verstecken“.
+- Suchen, Spurten, Rückzug, Ausweichen, Helfen und Vorbereiten laufen dann über die Aktions-Gegenstände von DAS. DAS rechnet Licht, Sicht und Furtivität selbst aus (z. B. ob man sich im hellen Licht überhaupt verstecken kann).
 - Oben links im Portrait erscheint ein **Licht-Punkt**: Sonne (hell), Halbmond (dämmrig), Mond (dunkel), violett (magische Dunkelheit). Beim Überfahren erklärt DAS, was das bedeutet.
-- Die DAS-Aktions-Gegenstände tauchen nicht doppelt in „Merkmal nutzen“ auf.
+- **Klettern**: Steht der Token an einer Wand, erscheint über der Bewegung ein Berg-Knopf mit den Klettermöglichkeiten von DAS (hochklettern, Decke, runter, loslassen).
+- **Nicht-tödlich**: Ein Knopf über der Bewegung schaltet nicht-tödliche Angriffe ein/aus (Faust = nicht-tödlich, Totenkopf = tödlich).
+- Alle Aktionen laufen über DAS (inkl. Antimagie-Prüfung), die DAS-Aktions-Gegenstände tauchen nicht doppelt in „Merkmal nutzen“ auf.
 
 Ohne aktives DAS gelten automatisch wieder die HUD-Regeln.
 

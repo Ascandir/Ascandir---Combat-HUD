@@ -1139,6 +1139,42 @@ body.ach-hide-ui #players {
   font-size: 14px;
   color: var(--ach-highlight);
 }
+.ach-util button.is-on {
+  color: var(--ach-frame-hi);
+  border-color: var(--ach-frame-hi);
+  box-shadow: 0 0 8px rgba(240, 201, 131, 0.55), var(--ach-shadow);
+}
+.ach-climb-wrap {
+  position: relative;
+}
+.ach-climb-menu {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 6px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 190px;
+  padding: 5px;
+  background: var(--ach-bg-panel);
+  border: 2px solid var(--ach-frame);
+  border-radius: var(--ach-radius);
+  box-shadow: var(--ach-frame-shadow);
+}
+.ach-hud.ach-flip .ach-climb-menu {
+  left: auto;
+  right: calc(100% + 6px);
+}
+.ach-climb-menu button {
+  width: auto !important;
+  height: 28px !important;
+  justify-content: flex-start !important;
+  padding: 0 8px !important;
+  font-size: 13px !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
 .ach-util button:hover {
   color: var(--ach-frame-hi);
   filter: brightness(1.15);

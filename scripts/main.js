@@ -64,8 +64,8 @@ function registerSettings() {
   world("trackMovement", Boolean, true);
   world("trackEconomy", Boolean, true);
   world("mountPanel", Boolean, true);
-  world("ruleSource", String, "hud", {
-    choices: { hud: "ACH.Settings.ruleSource.hud", das: "ACH.Settings.ruleSource.das" }
+  world("ruleSource", String, "auto", {
+    choices: { auto: "ACH.Settings.ruleSource.auto", hud: "ACH.Settings.ruleSource.hud", das: "ACH.Settings.ruleSource.das" }
   });
   world("basicDCEnabled", Boolean, false);
   world("dcHide", Number, 15, { range: { min: 1, max: 30, step: 1 } });

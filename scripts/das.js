@@ -15,9 +15,61 @@ export function dasAvailable() {
   return !!(mod?.active && mod.api?.active);
 }
 
-/** Soll das HUD die DAS-Regeln benutzen? (SL-Einstellung + DAS verfügbar) */
+/** Soll das HUD die DAS-Regeln benutzen? („auto“ = sobald DAS aktiv ist, „das“ = DAS, „hud“ = nie) */
 export function useDas() {
-  return setting("ruleSource") === "das" && dasAvailable();
+  const src = setting("ruleSource") ?? "auto";
+  return src !== "hud" && dasAvailable();
+}
+
+/** Benutzen über DAS (wie die DAS-Aktionsleiste: prüft z. B. Antimagie), sonst normal über dnd5e. */
+export function dasUse(subject, usage = {}, dialog = {}, message = {}) {
+  const fn = useDas() ? api()?.antimagic?.use : null;
+  if (typeof fn === "function") return fn(subject, usage, dialog, message);
+  return subject.use(usage, dialog, message);
+}
+
+/* ---------- Furtivität ---------- */
+
+export function dasSneaking(token) {
+  if (!useDas() || !token) return null;
+  const fn = api()?.sneak?.is;
+  try { return typeof fn === "function" ? !!fn(token) : null; } catch { return null; }
+}
+
+/* ---------- Klettern (Wand, Decke) ---------- */
+
+/** Klettern-Zustand laut DAS oder null. */
+export function dasClimbState(token) {
+  if (!useDas() || !token) return null;
+  const fn = api()?.climb?.state;
+  try { return typeof fn === "function" ? fn(token) ?? null : null; } catch { return null; }
+}
+
+/** Soll der Kletter-Knopf erscheinen? (Wand/Decke in Reichweite oder schon am Klettern) */
+export function dasClimbShown(state) {
+  return !!state && !!(state.climbing || state.canClimb || state.canRun || state.canCeiling || state.canDown || state.canDrop);
+}
+
+/** Die Kletter-Möglichkeiten (wie im DAS-Menü): [{ icon, label, run }] */
+export function dasClimbEntries(token) {
+  if (!useDas() || !token) return [];
+  const fn = api()?.climb?.entries;
+  try { return typeof fn === "function" ? fn(token) ?? [] : []; } catch { return []; }
+}
+
+/* ---------- Nicht-tödliche Angriffe ---------- */
+
+/** true/false, oder null wenn DAS das nicht anbietet. */
+export function dasNonLethal(actor) {
+  if (!useDas() || !actor) return null;
+  const fn = api()?.nonLethal?.get;
+  try { return typeof fn === "function" ? !!fn(actor) : null; } catch { return null; }
+}
+
+export async function dasSetNonLethal(actor, on) {
+  const fn = useDas() ? api()?.nonLethal?.set : null;
+  if (typeof fn === "function") return fn(actor, on);
+  return null;
 }
 
 function api() {
@@ -53,21 +105,26 @@ export function dasLight(token) {
  */
 export async function dasBasicAction(actor, token, kind, event) {
   if (!useDas() || !actor) return false;
-  const item = actor.items.find((i) => i.getFlag?.(DAS_ID, "basicAction") === kind);
-  if (item) {
-    const activity = item.system.activities?.contents?.[0] ?? Array.from(item.system.activities?.values?.() ?? [])[0];
-    if (activity?.use) await activity.use({ event }, { event });
-    else await item.use?.({ event });
-    return true;
-  }
   const a = api();
+  const inCombat = !!(game.combat?.started && token && game.combat.combatants.some((c) => c.tokenId === token.id));
   try {
-    if (["dash", "disengage", "dodge"].includes(kind) && typeof a?.basics?.take === "function") {
-      const ok = await a.basics.take(actor, kind);
-      if (ok) return true;
+    // Verstecken außerhalb des Kampfes: die Furtivität von DAS (wie der Schleichen-Knopf der DAS-Leiste)
+    if (kind === "hide" && token && !inCombat && typeof a?.sneak?.toggle === "function") {
+      const res = await a.sneak.toggle(token);
+      if (res?.reason && !res.hidden) ui.notifications.info(String(res.reason));
+      return true;
     }
-    if (kind === "hide" && token && typeof a?.sneak?.toggle === "function") {
-      await a.sneak.toggle(token);
+    const item = actor.items.find((i) => i.getFlag?.(DAS_ID, "basicAction") === kind);
+    if (item) {
+      const activity = item.system.activities?.contents?.[0] ?? Array.from(item.system.activities?.values?.() ?? [])[0];
+      await dasUse(activity ?? item, { event }, { event });
+      return true;
+    }
+    if (["dash", "disengage", "dodge"].includes(kind) && typeof a?.basics?.take === "function") {
+      if (await a.basics.take(actor, kind)) return true;
+    }
+    if (kind === "hide" && token && typeof a?.sneak?.set === "function") {
+      await a.sneak.set(token, true);
       return true;
     }
   } catch (err) {
