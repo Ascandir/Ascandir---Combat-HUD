@@ -1251,7 +1251,7 @@ body.ach-hide-ui #players {
 }
 .ach-hud.ach-min .ach-minbtn {
   right: auto;
-  left: calc(214px + 6px);
+  left: calc(214px + 11px);
 }
 
 /* ---------- Tooltip ---------- */
@@ -1444,7 +1444,7 @@ body.ach-hide-ui #players {
 }
 .ach-hud.ach-flip.ach-min .ach-minbtn {
   left: auto;
-  right: calc(214px + 6px);
+  right: calc(214px + 11px);
 }
 
 /* ---------- Frei verschieben ---------- */
@@ -1592,10 +1592,10 @@ body.ach-hide-ui #players {
 }
 .ach-hud.ach-min .ach-light {
   top: auto;
-  left: calc(100% + 1px);
+  left: calc(100% + 7px);
   bottom: 30px;
 }
 .ach-hud.ach-flip.ach-min .ach-light {
   left: auto;
-  right: calc(100% + 1px);
+  right: calc(100% + 7px);
 }
