@@ -79,12 +79,15 @@ const SORT = (a, b) => (a.item.sort ?? 0) - (b.item.sort ?? 0) || a.label.locale
 export function collect(actor, types, { exclude = [] } = {}) {
   const out = { weapons: [], spells: [], features: [], barFeatures: [], items: [] };
   const barLimited = setting("limitedFeaturesInBar");
+  const hideUnprep = setting("hideUnprepared") && actor.type === "character";
   const doll = game.modules.get("ascandir-dnd5e-inventorydoll");
   const reachable = doll?.active && doll.api?.isReachable ? doll.api.isReachable : null;
   for (const item of actor.items) {
     if (exclude.includes(item)) continue;
     // DAS legt eigene Gegenstände für Standardaktionen an – die sind schon im Ordner „Standardaktionen“
     if (isDasBasicItem(item)) continue;
+    // Nicht vorbereitete Zauber gar nicht erst aufnehmen (gilt für alle Bereiche und Ordner)
+    if (item.type === "spell" && hideUnprep && isUnprepared(item)) continue;
     // InventoryDoll: Gegenstände aus Behältern, die der SL für den Kampf gesperrt hat, nicht anbieten
     if (reachable && item.system?.container && !reachable(item)) continue;
     const entries = entriesForItem(item, types);
@@ -113,6 +116,23 @@ export function collect(actor, types, { exclude = [] } = {}) {
 /*  Zauber                                      */
 /* -------------------------------------------- */
 
+/**
+ * Ist ein Zauber nicht vorbereitet? So wie dnd5e 6 es sieht:
+ * Zauber mit vorbereitbarer Zauberart (spell, pact …) und Stufe ≥ 1, deren „prepared“ 0 ist.
+ * Zaubertricks, beliebig oft, angeboren und Ritual bleiben immer sichtbar; „immer vorbereitet“ (2) auch.
+ */
+export function isUnprepared(item) {
+  const sys = item.system ?? {};
+  if (Number(sys.level) < 1) return false;
+  const method = sys.method ?? sys.preparation?.mode ?? "";
+  if (["atwill", "innate", "ritual", "always"].includes(method)) return false;
+  let canPrepare = sys.canPrepare;
+  if (canPrepare === undefined) canPrepare = !!CONFIG.DND5E.spellcasting?.[method]?.prepares || method === "spell" || method === "prepared" || method === "";
+  if (!canPrepare) return false;
+  const prepared = sys.prepared ?? (sys.preparation?.prepared ? 1 : 0);
+  return Number(prepared) === 0 || prepared === false;
+}
+
 /** Gruppiert Zauber-Einträge wie im Zauberbuch, inkl. Plätze. */
 export function spellGroups(actor, entries) {
   const hideUnprepared = setting("hideUnprepared") && actor.type === "character";
@@ -136,7 +156,7 @@ export function spellGroups(actor, entries) {
     const sys = e.item.system;
     const method = sys.method ?? sys.preparation?.mode;
     const prepared = sys.prepared ?? (sys.preparation?.prepared ? 1 : 0);
-    if (hideUnprepared && Number(sys.level) > 0 && method === "spell" && !prepared) continue;
+    if (hideUnprepared && isUnprepared(e.item)) continue;
     rest.push(e);
   }
 
