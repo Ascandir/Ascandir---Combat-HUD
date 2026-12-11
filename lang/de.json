@@ -315,6 +315,10 @@
       "showLight": {
         "Name": "Licht-Punkt anzeigen",
         "Hint": "Zeigt oben links im Portrait, wie hell es am Token gerade ist (hell, dämmrig, dunkel, magische Dunkelheit). Nur wenn DAS aktiv ist und die Regeln nicht auf „HUD“ stehen."
+      },
+      "lockBackpackInCombat": {
+        "Name": "Rucksack im Kampf gesperrt",
+        "Hint": "Im Kampf bietet das HUD nichts aus Rucksack, Sack, Truhe oder Nimmervollem Beutel an. Gegenstände in Beutel, Köcher, Gürtel, Hüllen oder direkt am Charakter bleiben griffbereit. Mit der InventoryDoll entscheidet der Kampf-Schalter des SL am jeweiligen Behälter."
       }
     },
     "Res": {

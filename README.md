@@ -67,6 +67,7 @@ Falls Argon noch aktiv ist, solltest du es deaktivieren, sonst liegen zwei HUDs 
 **Für die Spielleitung** („Welt“):
 - Aktivitäten einzeln anzeigen (nie / nur Waffen / immer)
 - Nur vorbereitete Zauber, Waffensets ausrüsten
+- Rucksack im Kampf gesperrt (Standard an): im Kampf nichts aus Rucksack, Sack, Truhe oder Nimmervollem Beutel; Beutel, Köcher, Gürtel bleiben griffbereit. Mit InventoryDoll entscheidet der Kampf-Schalter des SL am Behälter.
 - Bewegung zählen, Aktionen als verbraucht markieren
 - Reittier-Bereich anzeigen
 - SG für Standardaktionen (standardmäßig aus) mit eigenem SG für Verstecken, Suchen und Untersuchen

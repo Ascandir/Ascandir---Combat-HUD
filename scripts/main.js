@@ -60,6 +60,7 @@ function registerSettings() {
     choices: { never: "ACH.Settings.explodeActivities.never", "only-weapons": "ACH.Settings.explodeActivities.weapons", always: "ACH.Settings.explodeActivities.always" }
   });
   world("hideUnprepared", Boolean, true);
+  world("lockBackpackInCombat", Boolean, true);
   world("switchEquip", Boolean, true);
   world("trackMovement", Boolean, true);
   world("trackEconomy", Boolean, true);

@@ -70,6 +70,42 @@ export function entriesForItem(item, types) {
   return [{ item, activity: preferred, label: item.name, multi: matching.length > 1 }];
 }
 
+/* -------------------------------------------- */
+/*  Behälter im Kampf                           */
+/* -------------------------------------------- */
+
+const DOLL_ID = "ascandir-dnd5e-inventorydoll";
+/** Große Behälter: im Kampf nicht griffbereit. */
+const STOWED = /backpack|rucksack|tornister|haversack|\bsack\b|chest|truhe|kiste|crate|barrel|fass|bag of holding|nimmervoller beutel|handy haversack|praktischer beutel/i;
+
+function actorInCombat(actor) {
+  const c = game.combat;
+  if (!c?.started) return false;
+  return c.combatants.some((cb) => cb.actor === actor || cb.actorId === actor.id || cb.actor?.id === actor.id);
+}
+
+/**
+ * Ist ein Gegenstand im Kampf griffbereit?
+ * Geht die Behälterkette hoch: ein SL-Schalter aus der InventoryDoll (combatUse) entscheidet zuerst,
+ * sonst gilt: Rucksack, Sack, Truhe … gesperrt; Beutel, Köcher, Gürtel, Hüllen … erlaubt.
+ */
+export function reachableInCombat(item) {
+  const actor = item?.parent;
+  if (!actor?.items) return true;
+  let id = item.system?.container;
+  const seen = new Set();
+  while (id && !seen.has(id)) {
+    seen.add(id);
+    const c = actor.items.get(id);
+    if (!c) break;
+    const flag = c.getFlag?.(DOLL_ID, "combatUse");
+    if (flag === false) return false;
+    if (flag !== true && STOWED.test(c.name ?? "")) return false;
+    id = c.system?.container;
+  }
+  return true;
+}
+
 const SORT = (a, b) => (a.item.sort ?? 0) - (b.item.sort ?? 0) || a.label.localeCompare(b.label);
 
 /**
@@ -80,16 +116,15 @@ export function collect(actor, types, { exclude = [] } = {}) {
   const out = { weapons: [], spells: [], features: [], barFeatures: [], items: [] };
   const barLimited = setting("limitedFeaturesInBar");
   const hideUnprep = setting("hideUnprepared") && actor.type === "character";
-  const doll = game.modules.get("ascandir-dnd5e-inventorydoll");
-  const reachable = doll?.active && doll.api?.isReachable ? doll.api.isReachable : null;
+  const lockBags = setting("lockBackpackInCombat") !== false && actorInCombat(actor);
   for (const item of actor.items) {
     if (exclude.includes(item)) continue;
     // DAS legt eigene Gegenstände für Standardaktionen an – die sind schon im Ordner „Standardaktionen“
     if (isDasBasicItem(item)) continue;
     // Nicht vorbereitete Zauber gar nicht erst aufnehmen (gilt für alle Bereiche und Ordner)
     if (item.type === "spell" && hideUnprep && isUnprepared(item)) continue;
-    // InventoryDoll: Gegenstände aus Behältern, die der SL für den Kampf gesperrt hat, nicht anbieten
-    if (reachable && item.system?.container && !reachable(item)) continue;
+    // Im Kampf: nichts aus Rucksack & Co. (Beutel, Köcher, Gürtel bleiben griffbereit; InventoryDoll-SL-Schalter gehen vor)
+    if (lockBags && item.system?.container && !reachableInCombat(item)) continue;
     const entries = entriesForItem(item, types);
     if (!entries.length) continue;
     switch (item.type) {
@@ -123,6 +158,8 @@ export function collect(actor, types, { exclude = [] } = {}) {
  */
 export function isUnprepared(item) {
   const sys = item.system ?? {};
+  // Zauber aus magischen Gegenständen (Schriftrolle, Zauberstab …) sind nie „unvorbereitet“
+  if (item.flags?.dnd5e?.cachedFor || item.getFlag?.("dnd5e", "cachedFor")) return false;
   if (Number(sys.level) < 1) return false;
   const method = sys.method ?? sys.preparation?.mode ?? "";
   if (["atwill", "innate", "ritual", "always"].includes(method)) return false;

@@ -315,6 +315,10 @@
       "showLight": {
         "Name": "Show light indicator",
         "Hint": "Shows in the top-left of the portrait how bright it is at the token. Only when DAS is active and rules aren't set to 'HUD'."
+      },
+      "lockBackpackInCombat": {
+        "Name": "Backpack locked in combat",
+        "Hint": "In combat the HUD offers nothing from a backpack, sack, chest or Bag of Holding. Items in pouches, quivers, belts, cases or carried directly stay at hand. With the InventoryDoll, the GM's combat toggle on each container decides."
       }
     },
     "Res": {
