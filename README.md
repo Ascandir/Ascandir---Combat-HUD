@@ -86,7 +86,8 @@ Sobald dein Charakter aufgesessen ist:
 
 Ist **DAS · Core** aktiv, nutzt das HUD automatisch dessen Regeln (SL-Einstellung **„Regeln für Standardaktionen“**: Automatisch / HUD / DAS):
 - Verstecken außerhalb des Kampfes nutzt die Furtivität von DAS (wie der Schleichen-Knopf der DAS-Leiste), im Kampf die DAS-Aktion „Verstecken“.
-- Suchen, Spurten, Rückzug, Ausweichen, Helfen und Vorbereiten laufen dann über die Aktions-Gegenstände von DAS. DAS rechnet Licht, Sicht und Furtivität selbst aus (z. B. ob man sich im hellen Licht überhaupt verstecken kann).
+- Suchen: mit „DAS · Loot & Trade“ genau wie „Search the surroundings“ im Token-Menü (Such-Balken, Würfe, versteckte Objekte, Fallen, Geheimtüren), sonst die Suchen-Aktion von DAS · Core.
+- Spurten, Rückzug, Ausweichen, Helfen und Vorbereiten laufen dann über die Aktions-Gegenstände von DAS. DAS rechnet Licht, Sicht und Furtivität selbst aus (z. B. ob man sich im hellen Licht überhaupt verstecken kann).
 - Oben links im Portrait erscheint ein **Licht-Punkt**: Sonne (hell), Halbmond (dämmrig), Mond (dunkel), violett (magische Dunkelheit). Beim Überfahren erklärt DAS, was das bedeutet.
 - **Klettern**: Steht der Token an einer Wand, erscheinen im Ordner „Standardaktionen“ die Klettermöglichkeiten von DAS (hochklettern, Decke, runter, loslassen).
 - **Nicht-tödlich**: Ein Knopf rechts neben den Waffensets (über der Ressourcenleiste) schaltet nicht-tödliche Angriffe ein/aus (Faust = nicht-tödlich, Totenkopf = tödlich).

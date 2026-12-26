@@ -142,6 +142,16 @@ export async function dasBasicAction(actor, token, kind, event) {
       if (res?.reason && !res.hidden) ui.notifications.info(String(res.reason));
       return true;
     }
+    // Suchen mit „DAS · Loot & Trade“: genau wie „Search the surroundings“ im Token-Menü (Ansage, Such-Balken, Würfe,
+    // versteckte Objekte, Fallen, Geheimtüren). Loot nutzt dabei selbst die Suchen-Aktion von DAS · Core.
+    if (kind === "search" && token) {
+      const loot = game.modules.get("darsh-loot");
+      if (loot?.active && typeof loot.api?.search === "function") {
+        console.info("ascandir-combat-hud | Standardaktion „search“ über DAS · Loot & Trade (Search the surroundings)");
+        await loot.api.search(token.document ?? token);
+        return true;
+      }
+    }
     // Wie die DAS-Aktionsleiste: den DAS-Aktions-Gegenstand des Akteurs benutzen. DAS hängt seine Regeln an genau diese
     // Benutzung (z. B. Suchen: Wahrnehmung gegen versteckte Kreaturen, Fallen, Geheimtüren über „Darsh Loot“ …).
     const item = basicItemOf(actor, kind) ?? (await provideBasicItem(actor, token, kind));
