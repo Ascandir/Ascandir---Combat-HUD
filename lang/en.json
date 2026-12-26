@@ -156,7 +156,11 @@
         "Desc": "You use a nonmagical object or interact with an object."
       },
       "Success": "{name}: {action} succeeded ({total} vs DC {dc}).",
-      "Fail": "{name}: {action} failed ({total} vs DC {dc})."
+      "Fail": "{name}: {action} failed ({total} vs DC {dc}).",
+      "escape": {
+        "Name": "Escape",
+        "Desc": "You try to escape a grapple or restraint (Strength (Athletics) or Dexterity (Acrobatics))."
+      }
     },
     "Settings": {
       "theme": {

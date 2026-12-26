@@ -414,6 +414,7 @@ export const BASIC_ACTIONS = [
   { id: "help", icon: "fas fa-handshake-angle", economy: "action" },
   { id: "hide", icon: "fas fa-user-ninja", economy: "action", skill: "ste", statusOnSuccess: "hiding", dcSetting: "dcHide" },
   { id: "ready", icon: "fas fa-hourglass-half", economy: "action" },
+  { id: "escape", icon: "fas fa-link-slash", economy: "action", skill: "ath" },
   { id: "search", icon: "fas fa-magnifying-glass", economy: "action", skill: "prc", dcSetting: "dcSearch" },
   { id: "study", icon: "fas fa-book-open-reader", economy: "action", skill: "inv", dcSetting: "dcStudy" },
   { id: "influence", icon: "fas fa-comments", economy: "action" },

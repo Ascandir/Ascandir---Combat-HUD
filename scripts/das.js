@@ -103,6 +103,34 @@ export function dasLight(token) {
  * 2. Sonst: Spurten/Rückzug/Ausweichen über api.basics.take, Verstecken über api.sneak.toggle.
  * @returns {Promise<boolean>} true, wenn DAS die Aktion übernommen hat
  */
+/** Der DAS-Aktions-Gegenstand eines Akteurs (Flag dnd5e-combat.basicAction). */
+function basicItemOf(actor, kind) {
+  return actor.items.find((i) => i.getFlag?.(DAS_ID, "basicAction") === kind) ?? null;
+}
+
+/**
+ * Fehlt der DAS-Gegenstand (älterer Akteur, NSC): als SL über DAS nachreichen (api.basics.give),
+ * sonst einen vorübergehenden Gegenstand aus den DAS-Daten bauen (api.basics.data), der nur für diese Benutzung lebt.
+ */
+async function provideBasicItem(actor, token, kind) {
+  const a = api();
+  try {
+    if (game.user.isGM && token && typeof a?.basics?.give === "function") {
+      await a.basics.give(token);
+      const it = basicItemOf(actor, kind);
+      if (it) return it;
+    }
+    const data = typeof a?.basics?.data === "function" ? a.basics.data(kind) : null;
+    if (data) {
+      const Cls = CONFIG.Item.documentClass;
+      return new Cls(foundry.utils.deepClone(data), { parent: actor });
+    }
+  } catch (err) {
+    console.warn(`ascandir-combat-hud | DAS-Aktion „${kind}“ konnte nicht bereitgestellt werden`, err);
+  }
+  return null;
+}
+
 export async function dasBasicAction(actor, token, kind, event) {
   if (!useDas() || !actor) return false;
   const a = api();
@@ -114,10 +142,14 @@ export async function dasBasicAction(actor, token, kind, event) {
       if (res?.reason && !res.hidden) ui.notifications.info(String(res.reason));
       return true;
     }
-    const item = actor.items.find((i) => i.getFlag?.(DAS_ID, "basicAction") === kind);
+    // Wie die DAS-Aktionsleiste: den DAS-Aktions-Gegenstand des Akteurs benutzen. DAS hängt seine Regeln an genau diese
+    // Benutzung (z. B. Suchen: Wahrnehmung gegen versteckte Kreaturen, Fallen, Geheimtüren über „Darsh Loot“ …).
+    const item = basicItemOf(actor, kind) ?? (await provideBasicItem(actor, token, kind));
     if (item) {
-      const activity = item.system.activities?.contents?.[0] ?? Array.from(item.system.activities?.values?.() ?? [])[0];
-      await dasUse(activity ?? item, { event }, { event });
+      const acts = item.system.activities;
+      const activity = acts?.contents?.[0] ?? Array.from(acts?.values?.() ?? [])[0] ?? null;
+      console.info(`ascandir-combat-hud | Standardaktion „${kind}“ über DAS: ${item.name}`);
+      await dasUse(activity ?? item, { event });
       return true;
     }
     if (["dash", "disengage", "dodge"].includes(kind) && typeof a?.basics?.take === "function") {

@@ -156,7 +156,11 @@
         "Desc": "Du benutzt einen nichtmagischen Gegenstand oder interagierst mit einem Objekt."
       },
       "Success": "{name}: {action} geschafft ({total} gegen SG {dc}).",
-      "Fail": "{name}: {action} nicht geschafft ({total} gegen SG {dc})."
+      "Fail": "{name}: {action} nicht geschafft ({total} gegen SG {dc}).",
+      "escape": {
+        "Name": "Befreien",
+        "Desc": "Du versuchst, dich aus einem Griff oder einer Fessel zu befreien (Stärke (Athletik) oder Geschicklichkeit (Akrobatik))."
+      }
     },
     "Settings": {
       "theme": {
