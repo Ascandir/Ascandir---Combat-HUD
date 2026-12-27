@@ -333,7 +333,8 @@
       "Climb": "Klettern (Wand in der Nähe)",
       "ClimbMenu": "Klettern: Möglichkeiten",
       "NonLethalOff": "Angriffe sind tödlich – klicken für nicht-tödlich (Gegner bei 0 TP bewusstlos statt tot)",
-      "NonLethalOn": "Angriffe sind nicht-tödlich – klicken für tödlich"
+      "NonLethalOn": "Angriffe sind nicht-tödlich – klicken für tödlich",
+      "BasicRefused": "DAS hat „{action}“ abgelehnt (z. B. schon genutzt, keine Aktion mehr übrig oder nicht im Kampf)."
     },
     "Effects": {
       "RemoveTip": "{name} – Rechtsklick entfernt"

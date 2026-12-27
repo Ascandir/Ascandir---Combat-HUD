@@ -333,7 +333,8 @@
       "Climb": "Climb (wall nearby)",
       "ClimbMenu": "Climbing: options",
       "NonLethalOff": "Attacks are lethal – click for non-lethal (foes at 0 HP fall unconscious instead of dying)",
-      "NonLethalOn": "Attacks are non-lethal – click for lethal"
+      "NonLethalOn": "Attacks are non-lethal – click for lethal",
+      "BasicRefused": "DAS refused '{action}' (e.g. already used, no action left or not in combat)."
     },
     "Effects": {
       "RemoveTip": "{name} – right-click to remove"

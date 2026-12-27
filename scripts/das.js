@@ -109,21 +109,16 @@ function basicItemOf(actor, kind) {
 }
 
 /**
- * Fehlt der DAS-Gegenstand (älterer Akteur, NSC): als SL über DAS nachreichen (api.basics.give),
- * sonst einen vorübergehenden Gegenstand aus den DAS-Daten bauen (api.basics.data), der nur für diese Benutzung lebt.
+ * Fehlt der DAS-Eintrag (älterer Akteur, NSC): als SL über DAS nachreichen (api.basics.give).
+ * Für Spieler geht das nicht – dann greifen api.basics.take bzw. die HUD-Regeln.
+ * (Ein nur kurz gebauter Eintrag würde von DAS nicht erkannt, deshalb kein solcher Behelf.)
  */
 async function provideBasicItem(actor, token, kind) {
   const a = api();
   try {
     if (game.user.isGM && token && typeof a?.basics?.give === "function") {
       await a.basics.give(token);
-      const it = basicItemOf(actor, kind);
-      if (it) return it;
-    }
-    const data = typeof a?.basics?.data === "function" ? a.basics.data(kind) : null;
-    if (data) {
-      const Cls = CONFIG.Item.documentClass;
-      return new Cls(foundry.utils.deepClone(data), { parent: actor });
+      return basicItemOf(actor, kind);
     }
   } catch (err) {
     console.warn(`ascandir-combat-hud | DAS-Aktion „${kind}“ konnte nicht bereitgestellt werden`, err);
@@ -154,7 +149,25 @@ export async function dasBasicAction(actor, token, kind, event) {
     }
     // Wie die DAS-Aktionsleiste: den DAS-Aktions-Gegenstand des Akteurs benutzen. DAS hängt seine Regeln an genau diese
     // Benutzung (z. B. Suchen: Wahrnehmung gegen versteckte Kreaturen, Fallen, Geheimtüren über „Darsh Loot“ …).
-    const item = basicItemOf(actor, kind) ?? (await provideBasicItem(actor, token, kind));
+    // Echter DAS-Eintrag am Akteur? Sonst für Spurten/Rückzug/Ausweichen direkt über das DAS-Budget (api.basics.take) –
+    // ein nur kurz gebauter Eintrag würde von DAS nicht erkannt (Rückzug ohne Wirkung → Gelegenheitsangriffe).
+    let item = basicItemOf(actor, kind);
+    if (!item && ["dash", "disengage", "dodge"].includes(kind) && typeof a?.basics?.take === "function") {
+      if (game.user.isGM && token && typeof a?.basics?.give === "function") {
+        try { await a.basics.give(token); } catch { /* ignorieren */ }
+        item = basicItemOf(actor, kind);
+      }
+      if (!item) {
+        const ok = await a.basics.take(actor, kind);
+        console.info(`ascandir-combat-hud | Standardaktion „${kind}“ über das DAS-Budget: ${ok ? "ok" : "abgelehnt"}`);
+        if (ok) return true;
+        if (game.combat?.started) {
+          ui.notifications.warn(game.i18n.format("ACH.Das.BasicRefused", { action: game.i18n.localize(`ACH.Basic.${kind}.Name`) }));
+          return true;
+        }
+      }
+    }
+    item ??= await provideBasicItem(actor, token, kind);
     if (item) {
       const acts = item.system.activities;
       const activity = acts?.contents?.[0] ?? Array.from(acts?.values?.() ?? [])[0] ?? null;
