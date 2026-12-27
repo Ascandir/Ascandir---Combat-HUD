@@ -160,6 +160,10 @@
       "escape": {
         "Name": "Escape",
         "Desc": "You try to escape a grapple or restraint (Strength (Athletics) or Dexterity (Acrobatics))."
+      },
+      "improvised": {
+        "Name": "Improvised Weapon",
+        "Desc": "Strike with or throw an object that isn't a weapon (a chair, a bottle, a rock…), or use a weapon in a way it isn't made for (hitting with a bow, throwing a sword). 1d4 damage, no Proficiency Bonus (unless Tavern Brawler), thrown range 20/60 ft. Counts as an attack of the Attack action."
       }
     },
     "Settings": {
@@ -343,6 +347,18 @@
       "On": "Light {name}",
       "Off": "Put out {name}",
       "Menu": "Light sources on/off"
+    },
+    "Improvised": {
+      "Object": "Object",
+      "ObjectHint": "e.g. chair, bottle, rock",
+      "Mode": "Mode",
+      "Melee": "Strike (melee)",
+      "Thrown": "Throw (20/60 ft)",
+      "MeleeShort": "melee",
+      "ThrownShort": "thrown",
+      "Attack": "Attack",
+      "Default": "Object",
+      "DamageType": "bludgeoning, piercing or slashing – depending on the object"
     }
   }
 }

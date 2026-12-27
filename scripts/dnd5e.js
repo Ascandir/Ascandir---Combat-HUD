@@ -415,6 +415,7 @@ export const BASIC_ACTIONS = [
   { id: "hide", icon: "fas fa-user-ninja", economy: "action", skill: "ste", statusOnSuccess: "hiding", dcSetting: "dcHide" },
   { id: "ready", icon: "fas fa-hourglass-half", economy: "action" },
   { id: "escape", icon: "fas fa-link-slash", economy: "action", skill: "ath" },
+  { id: "improvised", icon: "fas fa-chair", economy: "action", improvised: true },
   { id: "search", icon: "fas fa-magnifying-glass", economy: "action", skill: "prc", dcSetting: "dcSearch" },
   { id: "study", icon: "fas fa-book-open-reader", economy: "action", skill: "inv", dcSetting: "dcStudy" },
   { id: "influence", icon: "fas fa-comments", economy: "action" },
@@ -423,6 +424,42 @@ export const BASIC_ACTIONS = [
 
 /** Aktionen eines kontrollierten Reittiers (PHB: nur Spurten, Rückzug, Ausweichen). */
 export const MOUNT_BASIC = ["dash", "disengage", "dodge"];
+
+/**
+ * Improvisierte Waffe ohne DAS (PHB 2024): Gegenstand nennen, Nahkampf oder Wurf (20/60 ft),
+ * Angriff mit Stärke ohne Übungsbonus (mit „Kneipenschläger“/„Tavern Brawler“ mit Übung), Schaden 1d4 + Stärke.
+ * @returns {Promise<boolean>} false, wenn abgebrochen
+ */
+export async function improvisedAttack(actor) {
+  const DialogV2 = foundry.applications?.api?.DialogV2;
+  let data = null;
+  const content = `
+    <div class="form-group"><label>${esc(t("Improvised.Object"))}</label><input type="text" name="object" placeholder="${esc(t("Improvised.ObjectHint"))}" autofocus></div>
+    <div class="form-group"><label>${esc(t("Improvised.Mode"))}</label>
+      <select name="mode"><option value="melee">${esc(t("Improvised.Melee"))}</option><option value="thrown">${esc(t("Improvised.Thrown"))}</option></select></div>`;
+  try {
+    data = await DialogV2.prompt({
+      window: { title: t("Basic.improvised.Name"), icon: "fas fa-chair" },
+      content,
+      ok: { label: t("Improvised.Attack"), callback: (event, button) => ({ object: button.form.elements.object.value, mode: button.form.elements.mode.value }) },
+      rejectClose: false
+    });
+  } catch { data = null; }
+  if (!data) return false;
+  const object = data.object?.trim() || t("Improvised.Default");
+  const str = Number(actor.system.abilities?.str?.mod ?? 0);
+  const brawler = actor.items.some((i) => /tavern brawler|kneipenschläger|kneipenschlaeger/i.test(`${i.name} ${i.system?.identifier ?? ""}`));
+  const prof = brawler ? Number(actor.system.attributes?.prof ?? 0) : 0;
+  const bonus = str + prof;
+  const speaker = ChatMessage.getSpeaker({ actor });
+  const mode = data.mode === "thrown" ? t("Improvised.ThrownShort") : t("Improvised.MeleeShort");
+  const fmt = (n) => (n >= 0 ? `+ ${n}` : `- ${Math.abs(n)}`);
+  const attack = await new Roll(`1d20 ${fmt(bonus)}`).evaluate();
+  await attack.toMessage({ speaker, flavor: `<strong>${esc(t("Basic.improvised.Name"))}:</strong> ${esc(object)} (${esc(mode)}) – ${esc(t("Tooltip.ToHit"))}` });
+  const damage = await new Roll(`1d4 ${fmt(str)}`).evaluate();
+  await damage.toMessage({ speaker, flavor: `<strong>${esc(object)}</strong> – ${esc(t("Tooltip.Damage"))} (${esc(t("Improvised.DamageType"))})` });
+  return true;
+}
 
 /** SG einer Standardaktion – nur wenn der SL die SG in den Einstellungen aktiviert hat, sonst null. */
 export function basicDC(action) {

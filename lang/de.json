@@ -160,6 +160,10 @@
       "escape": {
         "Name": "Befreien",
         "Desc": "Du versuchst, dich aus einem Griff oder einer Fessel zu befreien (Stärke (Athletik) oder Geschicklichkeit (Akrobatik))."
+      },
+      "improvised": {
+        "Name": "Improvisierte Waffe",
+        "Desc": "Du schlägst mit einem Gegenstand zu, der keine Waffe ist (Stuhl, Flasche, Stein …), oder wirfst ihn – oder benutzt eine Waffe anders als gedacht (mit dem Bogen zuschlagen, ein Schwert werfen). Schaden 1d4, ohne Übungsbonus (außer Kneipenschläger), geworfen Reichweite 20/60 ft. Zählt als Angriff der Angriffsaktion."
       }
     },
     "Settings": {
@@ -343,6 +347,18 @@
       "On": "{name} anzünden",
       "Off": "{name} löschen",
       "Menu": "Lichtquellen an/aus"
+    },
+    "Improvised": {
+      "Object": "Gegenstand",
+      "ObjectHint": "z. B. Stuhl, Flasche, Stein",
+      "Mode": "Art",
+      "Melee": "Zuschlagen (Nahkampf)",
+      "Thrown": "Werfen (20/60 ft)",
+      "MeleeShort": "Nahkampf",
+      "ThrownShort": "geworfen",
+      "Attack": "Angreifen",
+      "Default": "Gegenstand",
+      "DamageType": "Wucht, Stich oder Hieb – je nach Gegenstand"
     }
   }
 }

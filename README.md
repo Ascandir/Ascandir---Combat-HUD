@@ -36,6 +36,7 @@ Falls Argon noch aktiv ist, solltest du es deaktivieren, sonst liegen zwei HUDs 
 - **Zauber wirken**: nach Grad sortiert, mit Zauberplätzen als Rauten.
 - **Merkmal nutzen** / **Gegenstand nutzen** / **Waffen**.
 - Merkmale mit Ladungen (z. B. Kanalisieren) liegen als kleine Kacheln direkt im Bereich.
+- **Improvisierte Waffe** (Standardaktionen): etwas werfen oder damit zuschlagen. Mit DAS über dessen Aktion (der SL entscheidet, DAS legt die Waffe an); ohne DAS fragt das HUD nach Gegenstand und Nah/Wurf und würfelt 1d20 + Stärke (Übung nur mit Kneipenschläger) und 1d4 + Stärke.
 - **Weitere Fähigkeiten** (im Bereich Spezial): Fähigkeiten ohne feste Aktionsart wie Hinterhältiger Angriff, Göttlicher Schlag, Betäubender Schlag, Metamagie oder Arkane Erholung.
 - **Zusätzlicher Angriff / Mehrfachangriff**: Die Aktion bleibt frei, bis alle Angriffe der Angriffsaktion gemacht sind (Banner zeigt z. B. „1/2“). Erkannt werden Zusätzlicher Angriff, Zwei/Drei zusätzliche Angriffe, Durstige Klinge und NSC-Mehrfachangriff.
 - **Tatendrang**: Nach dem Einsatz wird „Aktion“ wieder frei bzw. zeigt „+1“.
