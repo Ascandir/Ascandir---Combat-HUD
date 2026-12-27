@@ -337,6 +337,11 @@
     },
     "Effects": {
       "RemoveTip": "{name} – Rechtsklick entfernt"
+    },
+    "Lamp": {
+      "On": "{name} anzünden",
+      "Off": "{name} löschen",
+      "Menu": "Lichtquellen an/aus"
     }
   }
 }

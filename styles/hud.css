@@ -1599,3 +1599,13 @@ body.ach-hide-ui #players {
   left: auto;
   right: calc(100% + 7px);
 }
+
+/* ---------- Lampen-Knopf ---------- */
+.ach-util button.ach-lamp.is-on {
+  color: #ffd65a;
+  border-color: #ffd65a;
+  box-shadow: 0 0 10px rgba(255, 214, 90, 0.65), var(--ach-shadow);
+}
+.ach-rest-menu button.is-on {
+  color: #ffd65a !important;
+}

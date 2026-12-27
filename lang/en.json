@@ -337,6 +337,11 @@
     },
     "Effects": {
       "RemoveTip": "{name} – right-click to remove"
+    },
+    "Lamp": {
+      "On": "Light {name}",
+      "Off": "Put out {name}",
+      "Menu": "Light sources on/off"
     }
   }
 }

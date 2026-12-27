@@ -861,14 +861,33 @@ export class CombatHud {
   }
 
   _utilHTML() {
-    if (game.combat?.started) return "";
-    const menu = this.restOpen
-      ? `<div class="ach-rest-menu">
-          <button type="button" data-action="short-rest"><i class="fas fa-mug-hot"></i> ${esc(t("Hud.ShortRest"))}</button>
-          <button type="button" data-action="long-rest"><i class="fas fa-campground"></i> ${esc(t("Hud.LongRest"))}</button>
-        </div>`
+    let html = this._lampHTML();
+    if (!game.combat?.started) {
+      const menu = this.restOpen
+        ? `<div class="ach-rest-menu">
+            <button type="button" data-action="short-rest"><i class="fas fa-mug-hot"></i> ${esc(t("Hud.ShortRest"))}</button>
+            <button type="button" data-action="long-rest"><i class="fas fa-campground"></i> ${esc(t("Hud.LongRest"))}</button>
+          </div>`
+        : "";
+      html += `<div class="ach-rest-wrap">${menu}<button type="button" class="${this.restOpen ? "is-on" : ""}" data-action="rest" data-tip="${esc(t("Hud.Rest"))}"><i class="fas fa-campground"></i></button></div>`;
+    }
+    return html ? `<div class="ach-util">${html}</div>` : "";
+  }
+
+  /** Lampen-Knopf: schaltet die Licht-Effekte des Charakters (Laterne, Lampe, Fackel …) an und aus, wie der Schalter im Bogen. */
+  _lampHTML() {
+    const lights = lightEffectsOf(this.actor);
+    if (!lights.length) return "";
+    this._lights = lights;
+    const anyOn = lights.some((e) => !e.disabled);
+    if (lights.length === 1) {
+      const e = lights[0];
+      return `<button type="button" class="ach-lamp ${anyOn ? "is-on" : ""}" data-action="lamp" data-index="0" data-tip="${esc(t(anyOn ? "Lamp.Off" : "Lamp.On", { name: lightLabel(e) }))}"><i class="fas fa-lightbulb"></i></button>`;
+    }
+    const menu = this.lampOpen
+      ? `<div class="ach-rest-menu">${lights.map((e, i) => `<button type="button" class="${e.disabled ? "" : "is-on"}" data-action="lamp" data-index="${i}"><i class="fas ${e.disabled ? "fa-circle" : "fa-lightbulb"}"></i> ${esc(lightLabel(e))}</button>`).join("")}</div>`
       : "";
-    return `<div class="ach-util"><div class="ach-rest-wrap">${menu}<button type="button" class="${this.restOpen ? "is-on" : ""}" data-action="rest" data-tip="${esc(t("Hud.Rest"))}"><i class="fas fa-campground"></i></button></div></div>`;
+    return `<div class="ach-rest-wrap">${menu}<button type="button" class="ach-lamp ${anyOn ? "is-on" : ""}" data-action="lamp-menu" data-tip="${esc(t("Lamp.Menu"))}"><i class="fas fa-lightbulb"></i></button></div>`;
   }
 
   _sideHTML() {
@@ -949,6 +968,16 @@ export class CombatHud {
         const who = actionEl.dataset.target === "mount" ? this.mountActor : this.actor;
         if (who?.testUserPermission?.(game.user, "OBSERVER")) who.sheet.render(true);
         return;
+      }
+      case "lamp-menu":
+        this.lampOpen = !this.lampOpen;
+        return this.render(true);
+      case "lamp": {
+        const effect = this._lights?.[Number(actionEl.dataset.index)];
+        if (!effect) return;
+        if (!effect.isOwner) return ui.notifications.warn(t("Warn.NotOwner"));
+        await effect.update({ disabled: !effect.disabled });
+        return this.render(true);
       }
       case "rest":
         this.restOpen = !this.restOpen;
@@ -1380,6 +1409,27 @@ export function attacksPerAction(actor) {
     }
   }
   return max;
+}
+
+/**
+ * Licht-Effekte eines Akteurs (auch die von Gegenständen wie der Lampe):
+ * Effekte, die das Token-Licht ändern (ATL.light…, Token-Licht) oder deren Name/Gegenstand nach Lichtquelle klingt.
+ */
+const LIGHT_NAME = /\b(light|licht|lamp|lampe|lantern|laterne|torch|fackel|candle|kerze)\b/i;
+const LIGHT_SOURCE = /lamp|lampe|lantern|laterne|torch|fackel|candle|kerze/i;
+function lightEffectsOf(actor) {
+  if (!actor) return [];
+  const list = typeof actor.allApplicableEffects === "function" ? Array.from(actor.allApplicableEffects()) : Array.from(actor.effects ?? []);
+  return list.filter((e) => {
+    if (e.statuses?.size) return false;
+    const changesLight = (e.changes ?? []).some((c) => /^(ATL\.light|light\.|token\.light|flags\.ATL\.light)/i.test(c.key ?? ""));
+    const source = e.parent instanceof Item ? e.parent.name : "";
+    return changesLight || LIGHT_NAME.test(e.name ?? "") && LIGHT_SOURCE.test(`${e.name} ${source}`) || (LIGHT_SOURCE.test(source) && LIGHT_NAME.test(e.name ?? ""));
+  });
+}
+function lightLabel(effect) {
+  const source = effect.parent instanceof Item ? effect.parent.name : "";
+  return source && source !== effect.name ? `${source} – ${effect.name}` : effect.name;
 }
 
 /** Aktive Zustände/Effekte mit Symbol (Zustände, Bloodied, zeitlich begrenzte Effekte). */

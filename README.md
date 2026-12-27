@@ -48,6 +48,8 @@ Falls Argon noch aktiv ist, solltest du es deaktivieren, sonst liegen zwei HUDs 
 
 **Waffensets I–III** (zwischen Portrait und Würfe-Leiste): Waffe aus dem Charakterbogen auf ein Feld ziehen, Rechtsklick leert es. Beim Wechsel wird automatisch an- bzw. abgelegt.
 
+**Lampen-Knopf** (über dem Rast-Knopf, nur wenn der Charakter eine Lichtquelle mit Effekt hat): schaltet Laterne, Lampe, Fackel usw. an und aus – derselbe Schalter wie bei den Effekten im Charakterbogen. Bei mehreren Lichtquellen öffnet sich eine Auswahl.
+
 **Rast-Knopf über der Bewegung** (außerhalb des Kampfes): öffnet ein Menü mit Kurzer und Langer Rast. Initiative würfelst du in der Würfe-Liste (zwischen Attributen und Werkzeugen), den Charakterbogen öffnet ein Klick aufs Portrait.
 
 **Zustände**: Rechtsklick auf ein Zustandssymbol entfernt den Zustand.
