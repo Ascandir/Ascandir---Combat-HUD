@@ -1609,3 +1609,39 @@ body.ach-hide-ui #players {
 .ach-rest-menu button.is-on {
   color: #ffd65a !important;
 }
+
+/* ---------- Icons (game-icons.net) ---------- */
+.ach-gi {
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+.ach-gi.flip {
+  transform: scaleX(-1);
+}
+.ach-tile-cat > .ach-gi,
+.ach-tile-basic > .ach-gi,
+.ach-tile-slot > .ach-gi {
+  font-size: 38px;
+  margin-bottom: 18px;
+  color: var(--ach-parchment);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.8));
+}
+.ach-group-grid .ach-tile-basic > .ach-gi {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+.ach-tile.ach-endturn > .ach-gi {
+  font-size: 46px;
+  margin-bottom: 0;
+}
+.ach-tile-climb > .ach-gi {
+  color: var(--ach-frame-hi);
+}
+.ach-tip-head .ach-gi.ach-tip-icon {
+  width: 42px;
+  height: 34px;
+  fill: #4a0c07;
+}

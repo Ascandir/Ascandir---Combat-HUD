@@ -100,7 +100,7 @@ Ohne aktives DAS gelten automatisch wieder die HUD-Regeln.
 
 ## Designs
 
-Eingebaut: **Rustikal (Holz & Bronze)** und **Gotik & Pergament**. Die Auswahl findest du in den Moduleinstellungen.
+Eingebaut: **Rustikal (Holz & Bronze)** und **Gotik & Pergament**. Die Auswahl findest du in den Moduleinstellungen. Rustikal nutzt für Überschriften die Schrift Cinzel (liegt im Modul, SIL Open Font License, siehe `styles/fonts/OFL-Cinzel.txt`) und für Beschriftungen Signika aus Foundry.
 
 Andere Module (z. B. der Themer) können eigene Designs anmelden:
 
@@ -116,3 +116,10 @@ Hooks.once("ascandir-combat-hud.registerThemes", (api) => {
 ```
 
 Wichtige Variablen: `--ach-wood`, `--ach-wood-2`, `--ach-wood-hi` (Holz), `--ach-frame`, `--ach-frame-hi`, `--ach-frame-dark` (Rahmen), `--ach-parchment`, `--ach-parchment-2`, `--ach-ink` (Pergament), `--ach-text`, `--ach-text-dim`, `--ach-banner`, `--ach-banner-text`, `--ach-c-action`, `--ach-c-bonus`, `--ach-c-mount`, `--ach-c-reaction`, `--ach-c-special`, `--ach-hp`, `--ach-move`, `--ach-move-dash`, `--ach-tile` (Kachelgröße), `--ach-font-head`, `--ach-font-body`, `--ach-bg-panel`, `--ach-bg-paper` (komplette Hintergründe, auch Bilder per `url(...)`).
+
+## Icons und Schriften
+
+Die Icons für Standardaktionen, Kategorien und „Zug beenden“ stammen von [game-icons.net](https://game-icons.net) und stehen unter [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Autoren: Lorc, Delapouite, Skoll und Caro Asercion. Die Icons wurden nur eingefärbt (teilweise gespiegelt).
+
+Die Schrift Cinzel (The Cinzel Project Authors) steht unter der SIL Open Font License 1.1.
+

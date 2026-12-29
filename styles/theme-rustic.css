@@ -1,0 +1,171 @@
+/* Rustikal (Holz & Bronze), verfeinert: eine Messingkante, kein Leuchten,
+   Beschriftung in normaler Schreibweise, Überschriften in Cinzel. */
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/cinzel-700.woff2") format("woff2");
+}
+.ach-hud.ach-theme-rustic,
+.ach-tooltip.ach-theme-rustic {
+  --ach-font-head: "Cinzel", "Palatino Linotype", serif;
+  --ach-font-body: "Signika", "Roboto", sans-serif;
+  --ach-wood: #382316;
+  --ach-wood-2: #20140b;
+  --ach-wood-hi: #4e321e;
+  --ach-frame: #a87b46;
+  --ach-frame-hi: #e8c588;
+  --ach-frame-dark: #3e2715;
+  --ach-c-action: #7a2418;
+  --ach-c-bonus: #84590f;
+  --ach-c-mount: #4a6526;
+  --ach-c-reaction: #29496b;
+  --ach-c-special: #59304f;
+  --ach-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  --ach-frame-shadow: inset 0 1px 0 rgba(232, 197, 136, 0.18), inset 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 0 1px #0b0603, var(--ach-shadow);
+  --ach-rivets: radial-gradient(circle at 5px 5px, var(--ach-frame-hi) 0 1.2px, var(--ach-frame-dark) 1.9px, transparent 2.4px),
+    radial-gradient(circle at calc(100% - 5px) 5px, var(--ach-frame-hi) 0 1.2px, var(--ach-frame-dark) 1.9px, transparent 2.4px),
+    radial-gradient(circle at 5px calc(100% - 5px), var(--ach-frame-hi) 0 1.2px, var(--ach-frame-dark) 1.9px, transparent 2.4px),
+    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), var(--ach-frame-hi) 0 1.2px, var(--ach-frame-dark) 1.9px, transparent 2.4px);
+}
+
+/* Kacheln: eine klare Kante, Hover ohne Leuchten */
+.ach-theme-rustic .ach-tile {
+  border: 1px solid #7d5a32;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(232, 197, 136, 0.22), inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+.ach-theme-rustic .ach-tile:hover {
+  border-color: var(--ach-frame-hi);
+  box-shadow: inset 0 1px 0 rgba(232, 197, 136, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+  filter: brightness(1.1);
+}
+.ach-theme-rustic .ach-tile-cat,
+.ach-theme-rustic .ach-tile-basic {
+  background-image: var(--ach-tex-grain),
+    linear-gradient(180deg, color-mix(in srgb, var(--ach-tint) 88%, #fff 10%) 0%, var(--ach-tint) 40%, color-mix(in srgb, var(--ach-tint) 55%, #000) 100%);
+}
+.ach-theme-rustic .ach-tile-cat::after { display: none; }
+.ach-theme-rustic .ach-tile-cat.is-open {
+  border-color: var(--ach-frame-hi);
+  box-shadow: inset 0 0 0 1px var(--ach-frame-hi);
+}
+.ach-theme-rustic .ach-tile-cat > i,
+.ach-theme-rustic .ach-tile-basic > i,
+.ach-theme-rustic .ach-tile-cat > .ach-gi,
+.ach-theme-rustic .ach-tile-basic > .ach-gi {
+  font-size: 30px;
+  margin-bottom: 22px;
+  color: #f1dfb6;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
+}
+
+/* Beschriftung: normale Schreibweise, sauberer Umbruch, feste Leiste */
+.ach-theme-rustic .ach-tile-label {
+  padding: 4px 4px 4px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ach-font-body);
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.1;
+  letter-spacing: 0.1px;
+  text-transform: none;
+  text-shadow: 0 1px 1px #000;
+  color: #f3e4c4;
+  background: rgba(16, 9, 4, 0.82);
+  border-top: 1px solid rgba(168, 123, 70, 0.45);
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+.ach-theme-rustic .ach-split .ach-tile-label {
+  min-height: 0;
+  padding: 2px 2px;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+}
+.ach-theme-rustic .ach-group-grid .ach-tile-label {
+  min-height: 26px;
+  font-size: 10px;
+  hyphens: auto;
+}
+.ach-theme-rustic .ach-tile-cat > .ach-gi,
+.ach-theme-rustic .ach-tile-basic > .ach-gi { font-size: 38px; margin-bottom: 24px; }
+.ach-theme-rustic .ach-group-grid .ach-tile-basic > i { font-size: 24px; margin-bottom: 20px; }
+.ach-theme-rustic .ach-group-grid .ach-tile-basic > .ach-gi { font-size: 32px; margin-bottom: 20px; }
+.ach-theme-rustic .ach-tile-climb > .ach-gi { color: var(--ach-frame-hi); }
+.ach-theme-rustic .ach-qty {
+  top: 3px;
+  left: 3px;
+  font-size: 12px;
+  border-color: #7d5a32;
+}
+
+/* Banner: gleiches Band, Messingkanten, ruhigere Schrift */
+.ach-theme-rustic .ach-panel-label {
+  margin-top: -4px;
+  padding: 5px 22px 4px;
+  font-family: var(--ach-font-head);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  background:
+    linear-gradient(180deg, rgba(232, 197, 136, 0.7) 0 1px, transparent 1px calc(100% - 1px), rgba(232, 197, 136, 0.55) calc(100% - 1px)),
+    linear-gradient(180deg, color-mix(in srgb, var(--ach-tint) 85%, #fff 8%), var(--ach-tint) 50%, color-mix(in srgb, var(--ach-tint) 65%, #000));
+}
+.ach-theme-rustic .ach-panel-sub { font-family: var(--ach-font-body); font-weight: 400; font-size: 11px; letter-spacing: 0; }
+.ach-theme-rustic .ach-panel.is-used .ach-panel-label span { text-decoration-thickness: 1.5px; }
+
+/* Rahmen-Ecken am Portrait zurückhaltender */
+.ach-theme-rustic .ach-corner { width: 12px; height: 12px; border-width: 1px; opacity: 0.7; }
+.ach-theme-rustic .ach-name { font-family: var(--ach-font-head); font-weight: 700; font-size: 22px; letter-spacing: 0.4px; }
+.ach-theme-rustic .ach-who-mount .ach-name { font-size: 17px; }
+.ach-theme-rustic .ach-chip {
+  border-color: rgba(168, 123, 70, 0.75);
+  background: rgba(10, 6, 3, 0.7);
+  box-shadow: none;
+}
+
+/* Bewegung: flache Felder */
+.ach-theme-rustic .ach-sq {
+  height: 9px; min-height: 9px; flex-basis: 9px;
+  background: linear-gradient(180deg, #f6cf7c, #d99a3a);
+  border-color: #2a1606;
+  box-shadow: none;
+}
+.ach-theme-rustic .ach-sq.dash { background: linear-gradient(180deg, #f0a06a, #c25a24); box-shadow: none; }
+
+/* Fenster */
+.ach-theme-rustic .ach-flyout-head {
+  font-family: var(--ach-font-head);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  padding: 6px 8px 6px 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ach-tint) 90%, #fff 6%), color-mix(in srgb, var(--ach-tint) 70%, #000));
+  border-bottom: 1px solid var(--ach-frame);
+}
+.ach-theme-rustic .ach-group-head {
+  font-family: var(--ach-font-head);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+}
+.ach-theme-rustic .ach-drawer-head {
+  font-family: var(--ach-font-head);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+}
+.ach-theme-rustic .ach-tile.ach-endturn {
+  background-image: var(--ach-tex-grain), linear-gradient(180deg, #b23328 0%, #8a1b13 45%, #4f0b07 100%);
+}
+.ach-theme-rustic .ach-tile.ach-endturn > i { font-size: 34px; margin-bottom: 0; }
+.ach-theme-rustic .ach-tile.ach-endturn > .ach-gi { font-size: 44px; margin-bottom: 0; }
+.ach-theme-rustic .ach-light { border-color: rgba(232, 197, 136, 0.8); }
