@@ -9,7 +9,8 @@
     },
     "Theme": {
       "Rustic": "Rustic (Wood & Bronze)",
-      "Gothic": "Gothic & Parchment"
+      "Gothic": "Gothic & Parchment",
+      "Campaign": "Campaign Kit (draft)"
     },
     "Warn": {
       "SelectToken": "Select one of your tokens first.",

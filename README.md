@@ -98,9 +98,13 @@ Ist **DAS · Core** aktiv, nutzt das HUD automatisch dessen Regeln (SL-Einstellu
 
 Ohne aktives DAS gelten automatisch wieder die HUD-Regeln.
 
+## Icons
+
+Die Standardaktionen haben ein eigenes Icon-Set (24er-Raster, eine Strichstärke, eine Familie): Spurten, Rückzug, Ausweichen, Helfen, Verstecken, Vorbereiten, Suchen, Untersuchen, Beeinflussen, Benutzen, Befreien, Improvisierte Waffe, Klettern.
+
 ## Designs
 
-Eingebaut: **Rustikal (Holz & Bronze)** und **Gotik & Pergament**. Die Auswahl findest du in den Moduleinstellungen.
+Eingebaut: **Rustikal (Holz & Bronze)**, **Gotik & Pergament** und der Redesign-Entwurf **Feldkiste** (flaches Eichenholz, eine Messinglinie, Bereichsfarbe nur im Banner, keine Leuchteffekte). Die Auswahl findest du in den Moduleinstellungen.
 
 Andere Module (z. B. der Themer) können eigene Designs anmelden:
 

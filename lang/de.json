@@ -9,7 +9,8 @@
     },
     "Theme": {
       "Rustic": "Rustikal (Holz & Bronze)",
-      "Gothic": "Gotik & Pergament"
+      "Gothic": "Gotik & Pergament",
+      "Campaign": "Feldkiste (Entwurf)"
     },
     "Warn": {
       "SelectToken": "Wähle zuerst einen eigenen Token aus.",

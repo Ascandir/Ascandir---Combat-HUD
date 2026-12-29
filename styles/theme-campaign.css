@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Design „Feldkiste“ (Entwurf) – Redesign-Vorschlag, gleicher Aufbau.
+   Richtung: eine geölte Eichenkiste mit Messingbeschlag. Flache Holzflächen, EINE Messinglinie als Rahmen,
+   Pergament nur dort, wo gelesen wird. Farbe trägt Bedeutung (Bereich, Zustand), nicht Dekoration.
+   Ausgeschlossen: Nieten, Innenrahmen, Glow-Schatten, Verläufe auf Knöpfen, farbige Kachelhintergründe.
+   Einziger Schmuck-Moment: das Wachssiegel am Tooltip.
+   ========================================================================== */
+.ach-hud.ach-theme-campaign,
+.ach-tooltip.ach-theme-campaign {
+  --ach-wood: #2b1d13;
+  --ach-wood-2: #1d130c;
+  --ach-wood-hi: #3a281a;
+  --ach-frame: #a8834f;          /* Messing */
+  --ach-frame-hi: #e2bf82;
+  --ach-frame-dark: #120b06;
+  --ach-parchment: #eee0c0;
+  --ach-parchment-2: #dcc79c;
+  --ach-ink: #26170b;
+  --ach-text: #f2e6cc;
+  --ach-text-dim: #b8a27d;
+  --ach-highlight: #f0cf8e;
+  --ach-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+
+  /* Bereichsfarben: nur im Banner, gedeckt, unterscheidbar auch in Graustufen (Helligkeit gestaffelt) */
+  --ach-c-action: #8a2a1e;
+  --ach-c-bonus: #9a6a1c;
+  --ach-c-mount: #4d6b2c;
+  --ach-c-reaction: #2c5277;
+  --ach-c-special: #5e3a63;
+  --ach-c-legendary: #8a6f22;
+  --ach-banner-text: #fbf1da;
+
+  --ach-move: #e0b25e;
+  --ach-move-dash: #c9733a;
+  --ach-move-spent: #1a110a;
+
+  --ach-radius: 4px;
+  --ach-tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01 0.28' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.04 0 0 0 0 0.02 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ach-bg-panel: var(--ach-tex-grain), var(--ach-wood);
+  --ach-bg-paper: var(--ach-parchment);
+  --ach-frame-shadow: 0 0 0 1px var(--ach-frame-dark), var(--ach-shadow);
+  --ach-rivets: none;
+}
+
+/* ---- Rahmen: eine Messinglinie, keine Nieten, keine Innenrahmen, keine Ecken-Winkel ---- */
+.ach-theme-campaign .ach-panel-tiles::before,
+.ach-theme-campaign .ach-tile-cat::after,
+.ach-theme-campaign .ach-corner {
+  display: none;
+}
+.ach-theme-campaign .ach-portrait,
+.ach-theme-campaign .ach-panel-tiles,
+.ach-theme-campaign .ach-movement,
+.ach-theme-campaign .ach-sets,
+.ach-theme-campaign .ach-resources,
+.ach-theme-campaign .ach-util button,
+.ach-theme-campaign .ach-nonlethal,
+.ach-theme-campaign .ach-flyout,
+.ach-theme-campaign .ach-minbtn {
+  border-width: 1px;
+}
+.ach-theme-campaign .ach-panel-tiles {
+  padding: 5px;
+  gap: 5px;
+}
+
+/* ---- Kacheln: neutraler Grund, Icon in Messing; die Bereichsfarbe steht nur im Banner ---- */
+.ach-theme-campaign .ach-tile {
+  border-color: rgba(168, 131, 79, 0.55);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.ach-theme-campaign .ach-tile-cat,
+.ach-theme-campaign .ach-tile-basic,
+.ach-theme-campaign .ach-tile-slot {
+  background-image: none;
+  background-color: #1a110a;
+}
+.ach-theme-campaign .ach-tile-cat > i,
+.ach-theme-campaign .ach-tile-basic > i,
+.ach-theme-campaign .ach-tile-basic > .ach-icon,
+.ach-theme-campaign .ach-tile-climb > .ach-icon {
+  color: var(--ach-frame-hi);
+  filter: none;
+}
+.ach-theme-campaign .ach-tile-cat > i {
+  font-size: 30px;
+}
+/* Hover: nur Rahmenfarbe – keine Helligkeits- oder Größenänderung */
+.ach-theme-campaign .ach-tile:hover {
+  filter: none;
+  border-color: var(--ach-frame-hi);
+  box-shadow: inset 0 0 0 1px var(--ach-frame-hi);
+}
+.ach-theme-campaign .ach-tile-cat.is-open {
+  border-color: var(--ach-frame-hi);
+  box-shadow: inset 0 0 0 2px var(--ach-frame-hi);
+}
+.ach-theme-campaign .ach-tile-label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 14px 4px 4px;
+  background: linear-gradient(180deg, transparent, rgba(10, 6, 3, 0.92) 60%);
+}
+.ach-theme-campaign .ach-qty {
+  border-radius: 2px;
+  border-color: rgba(168, 131, 79, 0.7);
+  background: #120b06;
+}
+
+/* ---- Banner: flacher Reiter in der Bereichsfarbe, ruhigere Versalien ---- */
+.ach-theme-campaign .ach-panel-label {
+  margin-top: -1px;
+  padding: 4px 16px 3px;
+  min-width: 0;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  background: var(--ach-tint);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 8% 100%, 0 70%);
+  border-top: 1px solid var(--ach-frame);
+  text-shadow: none;
+}
+/* Verbraucht: Banner wird neutral UND bekommt den Hinweis – nicht nur Farbe */
+.ach-theme-campaign .ach-panel.is-used .ach-panel-label {
+  filter: none;
+  background: #3a2f27;
+  color: #c9b79a;
+}
+.ach-theme-campaign .ach-panel.is-used .ach-panel-tiles > * {
+  filter: grayscale(1) brightness(0.5);
+}
+
+/* ---- Portrait: klare TP-Leiste statt Chip-Kasten ---- */
+.ach-theme-campaign .ach-portrait-info {
+  background: linear-gradient(180deg, transparent 0, rgba(18, 11, 6, 0.88) 26px, #120b06 100%);
+}
+.ach-theme-campaign .ach-chip {
+  border-color: rgba(168, 131, 79, 0.6);
+  background: #120b06;
+  box-shadow: none;
+}
+.ach-theme-campaign .ach-hp-bar {
+  background: rgba(127, 200, 90, 0.28);
+  border-right-color: #7fc85a;
+}
+.ach-theme-campaign .ach-name {
+  font-size: 24px;
+  letter-spacing: 0.02em;
+}
+
+/* ---- Bewegung: flache Messingfelder, kein Glühen ---- */
+.ach-theme-campaign .ach-sq {
+  background: var(--ach-move);
+  border-color: #3a2109;
+  box-shadow: none;
+}
+.ach-theme-campaign .ach-sq.dash {
+  background: var(--ach-move-dash);
+  box-shadow: none;
+}
+.ach-theme-campaign .ach-sq.spent {
+  background: var(--ach-move-spent);
+  border-color: rgba(168, 131, 79, 0.35);
+}
+
+/* ---- Knöpfe: Zustand über Rahmen + Symbolfarbe, kein Glow ---- */
+.ach-theme-campaign .ach-util button.is-on,
+.ach-theme-campaign .ach-nonlethal.is-on,
+.ach-theme-campaign .ach-util button.ach-lamp.is-on {
+  box-shadow: inset 0 0 0 1px currentColor, var(--ach-shadow);
+}
+.ach-theme-campaign .ach-light {
+  box-shadow: 0 1px 3px #000;
+}
+
+/* ---- Ausklapp-Fenster & Gruppen ---- */
+.ach-theme-campaign .ach-flyout-head {
+  background: var(--ach-tint);
+  border-bottom: 1px solid var(--ach-frame);
+}
+.ach-theme-campaign .ach-group-head {
+  background: transparent;
+  color: var(--ach-frame-hi);
+  border: 0;
+  border-bottom: 1px solid rgba(168, 131, 79, 0.45);
+  border-radius: 0;
+  padding: 2px 2px 3px;
+}
+.ach-theme-campaign .ach-pip {
+  border-color: var(--ach-frame-hi);
+}
+
+/* ---- Tooltip: Pergament flach, Siegel bleibt als einziger Schmuck ---- */
+.ach-tooltip.ach-theme-campaign.rich {
+  border-width: 1px;
+  box-shadow: 0 0 0 1px #120b06, 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- Zug beenden bleibt die eine dominante Aktion: flaches Rot ---- */
+.ach-theme-campaign .ach-tile.ach-endturn {
+  background-color: #7d1f15;
+  border-color: var(--ach-frame-hi);
+}
+.ach-theme-campaign .ach-tile.ach-endturn > i {
+  color: #fbf1da;
+}
+/* Kleine Kacheln im Ausklapp-Fenster: keine Sperrung, damit lange Wörter passen */
+.ach-theme-campaign .ach-group-grid .ach-tile-label {
+  letter-spacing: 0;
+  font-size: 10px;
+}
+.ach-theme-campaign .ach-tile-cat > .ach-icon {
+  color: var(--ach-frame-hi);
+  filter: none;
+}
