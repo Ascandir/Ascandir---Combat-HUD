@@ -15,7 +15,6 @@ const themes = new Map();
 export function builtinThemes() {
   themes.set("rustic", { id: "rustic", label: "ACH.Theme.Rustic", builtin: true });
   themes.set("gothic", { id: "gothic", label: "ACH.Theme.Gothic", builtin: true });
-  themes.set("campaign", { id: "campaign", label: "ACH.Theme.Campaign", builtin: true });
 }
 
 export function themeChoices() {

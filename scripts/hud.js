@@ -8,7 +8,6 @@ import {
   describeActor, speedOf, stats, drawerData, roll, setStatus, BASIC_ACTIONS, MOUNT_BASIC, postBasicAction, improvisedAttack, tooltipData
 } from "./dnd5e.js";
 import { getMountOf } from "./mount.js";
-import { actionIcon } from "./icons.js";
 import { useDas, dasLight, dasBasicAction, dasUse, dasClimbState, dasClimbShown, dasClimbEntries, dasNonLethal, dasSetNonLethal } from "./das.js";
 import { Movement } from "./movement.js";
 import { getTheme } from "./themes.js";
@@ -711,7 +710,7 @@ export class CombatHud {
         const open = this.flyout && this.flyout.panel === this._curPanel && this.flyout.cat === tile.id ? "is-open" : "";
         return `
           <div class="ach-tile ach-tile-cat ${open}" data-key="${tile.key}" data-cat="${tile.id}">
-            ${tile.id === "basic" ? actionIcon("dash") : `<i class="${tile.icon}"></i>`}<span class="ach-tile-label">${esc(tile.label)}</span>
+            <i class="${tile.icon}"></i><span class="ach-tile-label">${esc(tile.label)}</span>
           </div>`;
       }
       case "entry": {
@@ -728,7 +727,7 @@ export class CombatHud {
       case "climb":
         return `
           <div class="ach-tile ach-tile-basic ach-tile-climb small" data-key="${tile.key}" data-tip="${esc(tile.entry.label)}">
-            ${actionIcon("climb")}<span class="ach-tile-label">${esc(tile.entry.label)}</span>
+            <i class="${esc(tile.entry.icon || "fas fa-mountain")}"></i><span class="ach-tile-label">${esc(tile.entry.label)}</span>
           </div>`;
       case "dismount":
         return `
@@ -744,7 +743,7 @@ export class CombatHud {
         const a = tile.action;
         return `
           <div class="ach-tile ach-tile-basic small" data-key="${tile.key}">
-            ${actionIcon(a.id) ?? `<i class="${a.icon}"></i>`}<span class="ach-tile-label">${esc(t(`Basic.${a.id}.Name`))}</span>
+            <i class="${a.icon}"></i><span class="ach-tile-label">${esc(t(`Basic.${a.id}.Name`))}</span>
           </div>`;
       }
     }
@@ -1320,7 +1319,7 @@ export class CombatHud {
     } else if (obj?.type === "basic") {
       rich = true;
       html = `
-        <header class="ach-tip-head"><span class="ach-tip-icon">${actionIcon(obj.action.id) ?? `<i class="${obj.action.icon}"></i>`}</span><div><div class="ach-tip-title">${esc(t(`Basic.${obj.action.id}.Name`))}</div>${obj.mountOf ? `<div class="ach-tip-sub">${esc(t("Mount.ControlledBy", { rider: obj.mountOf.name }))}</div>` : ""}</div></header>
+        <header class="ach-tip-head"><i class="${obj.action.icon} ach-tip-icon"></i><div><div class="ach-tip-title">${esc(t(`Basic.${obj.action.id}.Name`))}</div>${obj.mountOf ? `<div class="ach-tip-sub">${esc(t("Mount.ControlledBy", { rider: obj.mountOf.name }))}</div>` : ""}</div></header>
         <div class="ach-tip-desc"><p>${esc(t(`Basic.${obj.action.id}.Desc`))}</p></div>
         <span class="ach-seal"></span>`;
     } else if (obj?.type === "cat") {

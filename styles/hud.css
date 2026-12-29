@@ -1609,36 +1609,3 @@ body.ach-hide-ui #players {
 .ach-rest-menu button.is-on {
   color: #ffd65a !important;
 }
-
-/* ---------- Eigene Aktions-Icons (SVG, eine Familie) ---------- */
-.ach-icon {
-  width: 40px;
-  height: 40px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: none;
-}
-.ach-icon .dot {
-  fill: currentColor;
-  stroke: none;
-}
-.ach-tile-basic > .ach-icon,
-.ach-tile-climb > .ach-icon,
-.ach-tile-cat > .ach-icon {
-  margin-bottom: 16px;
-  color: var(--ach-parchment);
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8));
-}
-.ach-group-grid .ach-tile-basic > .ach-icon,
-.ach-group-grid .ach-tile-climb > .ach-icon {
-  width: 32px;
-  height: 32px;
-  margin-bottom: 15px;
-}
-.ach-tip-icon .ach-icon {
-  width: 36px;
-  height: 36px;
-}
