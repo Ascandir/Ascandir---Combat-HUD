@@ -79,7 +79,7 @@ function api() {
 /** Ist dieser Gegenstand eine DAS-Standardaktion (Spurten, Verstecken …)? Diese zeigt das HUD nicht doppelt. */
 export function isDasBasicItem(item) {
   try {
-    return !!item?.getFlag?.(DAS_ID, "basicAction");
+    return !!item?.flags?.[DAS_ID]?.basicAction;
   } catch {
     return false;
   }
@@ -105,7 +105,7 @@ export function dasLight(token) {
  */
 /** Der DAS-Aktions-Gegenstand eines Akteurs (Flag dnd5e-combat.basicAction). */
 function basicItemOf(actor, kind) {
-  return actor.items.find((i) => i.getFlag?.(DAS_ID, "basicAction") === kind) ?? null;
+  return actor.items.find((i) => i.flags?.[DAS_ID]?.basicAction === kind) ?? null;
 }
 
 /**

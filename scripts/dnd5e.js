@@ -98,7 +98,7 @@ export function reachableInCombat(item) {
     seen.add(id);
     const c = actor.items.get(id);
     if (!c) break;
-    const flag = c.getFlag?.(DOLL_ID, "combatUse");
+    const flag = c.flags?.[DOLL_ID]?.combatUse; // direkt lesen: getFlag wirft, wenn das Modul nicht aktiv ist
     if (flag === false) return false;
     if (flag !== true && STOWED.test(c.name ?? "")) return false;
     id = c.system?.container;
